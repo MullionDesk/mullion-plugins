@@ -1,0 +1,425 @@
+{
+  "id": "prompt.generator",
+  "label": "prompt.item.generator",
+  "icon": "stars",
+  "standalone": true,
+  "permissions": [
+    "ollama:run",
+    "store:read",
+    "store:write",
+    "services:read",
+    "services:write",
+    "tagdict:read",
+    "runs:history"
+  ],
+  "presets": { "exclude": ["resultText", "resultStyle", "resultTags", "resultPrompt", "resultList"] },
+  "defaultPreset": "generator/default.json",
+  "properties": {
+    "description": {
+      "type": "string"
+    },
+    "baseText": {
+      "type": "string"
+    },
+    "baseStyle": {
+      "type": "string"
+    },
+    "baseTags": {
+      "type": "list",
+      "each": {
+        "type": "prompt.tag"
+      }
+    },
+    "basePrompt": {
+      "type": "prompt.slot"
+    },
+    "baseList": {
+      "type": "list",
+      "each": {
+        "type": "prompt.slot"
+      }
+    },
+    "kind": {
+      "type": "enum",
+      "options": [
+        "text",
+        "style",
+        "taglist",
+        "prompt",
+        "promptlist"
+      ]
+    },
+    "model": {
+      "type": "string"
+    },
+    "dictionary": {
+      "type": "boolean"
+    },
+    "showDetails": {
+      "type": "boolean"
+    },
+    "candidates": {
+      "type": "number",
+      "control": "slider",
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    "perKeyword": {
+      "type": "number",
+      "control": "slider",
+      "min": 1,
+      "max": 20,
+      "step": 1
+    },
+    "nearMin": {
+      "type": "number",
+      "control": "slider",
+      "min": 0,
+      "max": 0.9,
+      "step": 0.01
+    },
+    "resultText": {
+      "type": "string"
+    },
+    "resultStyle": {
+      "type": "string"
+    },
+    "resultTags": {
+      "type": "list",
+      "each": {
+        "type": "prompt.tag"
+      }
+    },
+    "resultPrompt": {
+      "type": "prompt.slot"
+    },
+    "resultList": {
+      "type": "list",
+      "each": {
+        "type": "prompt.slot"
+      }
+    },
+    "models": {
+      "type": "data",
+      "source": "prompt.models",
+      "label": "prompt.prop.model"
+    }
+  },
+  "drop": {
+    "kind": "comfyrun.run:prompt.generator",
+    "label": "prompt.port.restore",
+    "action": "restore"
+  },
+  "layout": [
+    {
+      "control": "section",
+      "key": "preview",
+      "options": {
+        "label": "prompt.section.preview"
+      },
+      "layout": [
+        {
+          "key": "result-switch",
+          "switch": {
+            "bind": "kind"
+          },
+          "cases": {
+            "text": [
+              {
+                "control": "output",
+                "key": "result-text",
+                "options": {
+                  "value": {
+                    "bind": "resultText"
+                  },
+                  "run": "generate",
+                  "empty": "prompt.value.noGenerated",
+                  "runTitle": "prompt.action.generate"
+                }
+              }
+            ],
+            "style": [
+              {
+                "control": "output",
+                "key": "result-style",
+                "options": {
+                  "value": {
+                    "bind": "resultStyle"
+                  },
+                  "run": "generate",
+                  "empty": "prompt.value.noGenerated",
+                  "runTitle": "prompt.action.generate"
+                }
+              }
+            ],
+            "taglist": [
+              {
+                "control": "output",
+                "key": "result-taglist",
+                "options": {
+                  "value": {
+                    "bind": "resultTags"
+                  },
+                  "run": "generate",
+                  "empty": "prompt.value.noGenerated",
+                  "runTitle": "prompt.action.generate"
+                }
+              }
+            ],
+            "prompt": [
+              {
+                "control": "output",
+                "key": "result-prompt",
+                "options": {
+                  "value": {
+                    "bind": "resultPrompt"
+                  },
+                  "run": "generate",
+                  "empty": "prompt.value.noGenerated",
+                  "runTitle": "prompt.action.generate"
+                }
+              }
+            ],
+            "promptlist": [
+              {
+                "control": "output",
+                "key": "result-promptlist",
+                "options": {
+                  "value": {
+                    "bind": "resultList"
+                  },
+                  "run": "generate",
+                  "empty": "prompt.value.noGenerated",
+                  "runTitle": "prompt.action.generate"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "control": "section",
+      "key": "description",
+      "options": {
+        "label": "prompt.section.description"
+      },
+      "layout": [
+        {
+          "control": "texteditor",
+          "key": "description-input",
+          "options": {
+            "value": {
+              "bind": "description"
+            },
+            "lines": 4
+          }
+        }
+      ]
+    },
+    {
+      "control": "section",
+      "key": "base",
+      "options": {
+        "label": "prompt.section.base"
+      },
+      "layout": [
+        {
+          "key": "base-switch",
+          "switch": {
+            "bind": "kind"
+          },
+          "cases": {
+            "text": [
+              {
+                "control": "texteditor",
+                "key": "base-text",
+                "options": {
+                  "value": {
+                    "bind": "baseText"
+                  },
+                  "lines": 3
+                }
+              }
+            ],
+            "style": [
+              {
+                "control": "texteditor",
+                "key": "base-style",
+                "options": {
+                  "value": {
+                    "bind": "baseStyle"
+                  },
+                  "lines": 3
+                }
+              }
+            ],
+            "taglist": [
+              {
+                "control": "badgecard",
+                "key": "base-taglist",
+                "options": {
+                  "value": {
+                    "bind": "baseTags"
+                  },
+                  "load": true
+                }
+              }
+            ],
+            "prompt": [
+              {
+                "control": "modecard",
+                "key": "base-prompt",
+                "options": {
+                  "value": {
+                    "bind": "basePrompt"
+                  }
+                }
+              }
+            ],
+            "promptlist": [
+              {
+                "control": "listof",
+                "key": "base-promptlist",
+                "options": {
+                  "value": {
+                    "bind": "baseList"
+                  },
+                  "itemId": {
+                    "item": "id"
+                  },
+                  "load": true
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "control": "section",
+      "key": "settings",
+      "options": {
+        "label": "prompt.prop.kind"
+      },
+      "layout": [
+        {
+          "control": "props",
+          "key": "kind-field",
+          "options": {
+            "entries": [
+              "kind"
+            ]
+          }
+        },
+        {
+          "control": "loadedselect",
+          "key": "model-field",
+          "row": true,
+          "options": {
+            "value": {
+              "bind": "model"
+            },
+            "choices": {
+              "bind": "models"
+            },
+            "refresh": "refreshmodels"
+          }
+        },
+        {
+          "control": "props",
+          "key": "dictionary-field",
+          "options": {
+            "entries": [
+              "dictionary"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "control": "details",
+      "key": "details",
+      "options": {
+        "open": {
+          "bind": "showDetails"
+        }
+      },
+      "layout": [
+        {
+          "control": "section",
+          "key": "search",
+          "options": {
+            "label": "prompt.section.search"
+          },
+          "layout": [
+            {
+              "control": "props",
+              "key": "search-fields",
+              "options": {
+                "entries": [
+                  "candidates",
+                  "perKeyword",
+                  "nearMin"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "actions": {
+    "generate": {
+      "use": "prompt.generate",
+      "inputs": [
+        "description",
+        "baseText",
+        "baseStyle",
+        "baseTags",
+        "basePrompt",
+        "baseList",
+        "kind",
+        "model",
+        "dictionary",
+        "candidates",
+        "perKeyword",
+        "nearMin"
+      ],
+      "outputs": {
+        "resultText": "resultText",
+        "resultStyle": "resultStyle",
+        "resultTags": "resultTags",
+        "resultPrompt": "resultPrompt",
+        "resultList": "resultList"
+      }
+    },
+    "restore": {
+      "use": "prompt.restore",
+      "inputs": {
+        "entry": {
+          "payload": "value"
+        }
+      },
+      "outputs": {
+        "description": "description",
+        "baseText": "baseText",
+        "baseStyle": "baseStyle",
+        "baseTags": "baseTags",
+        "basePrompt": "basePrompt",
+        "baseList": "baseList",
+        "kind": "kind",
+        "model": "model",
+        "resultText": "resultText",
+        "resultStyle": "resultStyle",
+        "resultTags": "resultTags",
+        "resultPrompt": "resultPrompt",
+        "resultList": "resultList"
+      }
+    },
+    "refreshmodels": {
+      "use": "prompt.refreshmodels"
+    }
+  }
+}

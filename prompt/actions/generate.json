@@ -1,0 +1,80 @@
+{
+  "id": "prompt.generate",
+  "permissions": [
+    "ollama:run",
+    "tagdict:read",
+    "store:read",
+    "store:write",
+    "runs:history"
+  ],
+  "params": {
+    "description": {
+      "type": "string"
+    },
+    "baseText": {
+      "type": "string"
+    },
+    "baseStyle": {
+      "type": "string"
+    },
+    "baseTags": {
+      "type": "list",
+      "each": {
+        "type": "prompt.tag"
+      }
+    },
+    "basePrompt": {
+      "type": "prompt.slot"
+    },
+    "baseList": {
+      "type": "list",
+      "each": {
+        "type": "prompt.slot"
+      }
+    },
+    "kind": {
+      "type": "enum"
+    },
+    "model": {
+      "type": "string"
+    },
+    "dictionary": {
+      "type": "boolean"
+    },
+    "candidates": {
+      "type": "number"
+    },
+    "perKeyword": {
+      "type": "number"
+    },
+    "nearMin": {
+      "type": "number"
+    }
+  },
+  "results": {
+    "resultText": {
+      "type": "string"
+    },
+    "resultStyle": {
+      "type": "string"
+    },
+    "resultTags": {
+      "type": "list"
+    },
+    "resultPrompt": {
+      "type": "prompt.slot"
+    },
+    "resultList": {
+      "type": "list"
+    }
+  },
+  "concurrency": "ignore",
+  "cancellable": true,
+  "requires": {
+    "description": "nonEmpty",
+    "model": "nonEmpty",
+    "services": [
+      "ollama"
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "id": "prompt.part",
+  "label": "prompt.vtype.part",
+  "icon": "tag",
+  "fields": {
+    "name": {
+      "type": "string",
+      "label": "prompt.field.name"
+    },
+    "tags": {
+      "type": "list",
+      "each": {
+        "type": "prompt.tag"
+      },
+      "label": "prompt.field.tags"
+    }
+  },
+  "format": {
+    "use": "firstOf",
+    "parts": [
+      {
+        "field": "name"
+      },
+      {
+        "field": "tags",
+        "joined": ", ",
+        "empty": "prompt.value.empty"
+      }
+    ]
+  },
+  "methods": {
+    "name": "name",
+    "tags": "tags"
+  },
+  "sample": {
+    "default": {
+      "name": "blue eyes",
+      "tags": [
+        {
+          "id": "t0",
+          "value": {
+            "text": "blue eyes"
+          }
+        },
+        {
+          "id": "t1",
+          "value": {
+            "text": "detailed eyes"
+          }
+        }
+      ]
+    }
+  },
+  "presetName": "name",
+  "presetEditor": [
+    {
+      "field": "name"
+    },
+    {
+      "field": "tags",
+      "control": "cardgrid",
+      "wide": true
+    }
+  ],
+  "defaultControl": "taggedrecord",
+  "defaults": {
+    "namePlaceholder": "prompt.placeholder.partName",
+    "tagPlaceholder": "prompt.placeholder.tag",
+    "removeLabel": "prompt.action.dropTag"
+  }
+}

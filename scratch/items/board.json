@@ -1,0 +1,165 @@
+{
+  "id": "scratch.board",
+  "label": "scratch.item.board",
+  "icon": "inboxes",
+  "standalone": true,
+  "permissions": [
+    "store:write"
+  ],
+  "properties": {
+    "entries": {
+      "type": "list",
+      "each": {
+        "type": "named"
+      }
+    }
+  },
+  "derived": {
+    "copied": {
+      "type": "list",
+      "each": {
+        "type": "named"
+      },
+      "from": {
+        "script": "scratch.copied"
+      }
+    },
+    "empty": {
+      "type": "boolean",
+      "from": {
+        "script": "scratch.empty"
+      }
+    },
+    "hasCopied": {
+      "type": "boolean",
+      "from": {
+        "script": "scratch.hasCopied"
+      }
+    }
+  },
+  "actions": {
+    "put": {
+      "use": "scratch.put",
+      "inputs": {
+        "entries": "entries",
+        "value": {
+          "payload": "value"
+        },
+        "kind": {
+          "payload": "kind"
+        },
+        "from": {
+          "payload": "from"
+        }
+      },
+      "outputs": [
+        "entries"
+      ]
+    },
+    "letGo": {
+      "use": "scratch.letGo"
+    }
+  },
+  "layout": [
+    {
+      "control": "section",
+      "key": "entries",
+      "layout": [
+        {
+          "control": "list",
+          "key": "things",
+          "options": {
+            "port": {
+              "bind": "entries"
+            }
+          },
+          "layout": [
+            {
+              "control": "card",
+              "key": "clip",
+              "each": {
+                "bind": "copied"
+              },
+              "as": "clip",
+              "options": {
+                "port": true,
+                "label": {
+                  "bind": "clip.name"
+                },
+                "discard": {
+                  "action": "letGo",
+                  "visible": {
+                    "bind": "hasCopied"
+                  }
+                },
+                "empty": "scratch.copied.empty"
+              },
+              "slots": {
+                "body": [
+                  {
+                    "control": {
+                      "fromType": {
+                        "bind": "clip"
+                      }
+                    },
+                    "key": "named",
+                    "visible": {
+                      "bind": "hasCopied"
+                    },
+                    "options": {
+                      "inCard": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "control": "dropzone",
+              "key": "zone",
+              "options": {
+                "empty": {
+                  "bind": "empty"
+                },
+                "put": "put",
+                "window": true
+              }
+            },
+            {
+              "control": "card",
+              "key": "entry",
+              "each": {
+                "bind": "entries"
+              },
+              "as": "entry",
+              "options": {
+                "discard": true,
+                "port": true,
+                "rename": {
+                  "bind": "entry.name"
+                },
+                "label": {
+                  "bind": "entry.name"
+                }
+              },
+              "slots": {
+                "body": [
+                  {
+                    "control": {
+                      "fromType": {
+                        "bind": "entry"
+                      }
+                    },
+                    "key": "named",
+                    "options": {
+                      "inCard": true
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

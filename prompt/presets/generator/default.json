@@ -1,0 +1,14 @@
+{
+  "type": "itempreset",
+  "name": "Default",
+  "value": {
+    "item": "prompt.generator",
+    "values": {
+      "kind": "promptlist",
+      "dictionary": true,
+      "candidates": 40,
+      "perKeyword": 4,
+      "nearMin": 0.45
+    }
+  }
+}

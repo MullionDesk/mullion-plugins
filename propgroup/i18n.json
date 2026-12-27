@@ -1,0 +1,32 @@
+{
+  "en": {
+    "propgroup.plugin.name": "Variable Group",
+    "propgroup.plugin.description": "Names text, numbers and other values, and keeps them in groups.",
+    "propgroup.item.editor": "Variable Groups",
+    "propgroup.item.group": "Variable group",
+    "propgroup.prop.picked": "Selected",
+    "propgroup.provided.shell": "Shell",
+    "propgroup.prop.apps": "Connected items",
+    "propgroup.value.ownGroup": "Yours",
+    "propgroup.value.anyType": "Any type",
+    "propgroup.block.setVariable": "Set a variable",
+    "propgroup.block.path": "Variable",
+    "propgroup.block.value": "Value",
+    "propgroup.block.noVariable": "No variable named \"{path}\""
+  },
+  "ja": {
+    "propgroup.plugin.name": "変数グループ",
+    "propgroup.plugin.description": "文字や数値などの値に名前を付けて、グループにまとめます。",
+    "propgroup.item.editor": "変数グループ",
+    "propgroup.item.group": "変数グループ",
+    "propgroup.prop.picked": "選択中",
+    "propgroup.provided.shell": "シェル",
+    "propgroup.prop.apps": "接続したアイテム",
+    "propgroup.value.ownGroup": "自作",
+    "propgroup.value.anyType": "すべての型",
+    "propgroup.block.setVariable": "変数セット",
+    "propgroup.block.path": "変数",
+    "propgroup.block.value": "値",
+    "propgroup.block.noVariable": "「{path}」という変数がありません"
+  }
+}

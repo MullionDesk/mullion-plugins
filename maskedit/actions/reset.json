@@ -1,0 +1,56 @@
+{
+  "id": "maskedit.reset",
+  "concurrency": "queue",
+  "params": {
+    "layer": {
+      "type": "string"
+    },
+    "shown": {
+      "type": "data"
+    },
+    "history": {
+      "type": "data"
+    },
+    "red": {
+      "type": "image"
+    },
+    "green": {
+      "type": "image"
+    },
+    "blue": {
+      "type": "image"
+    },
+    "white": {
+      "type": "image"
+    },
+    "black": {
+      "type": "image"
+    }
+  },
+  "results": {
+    "shown": {
+      "type": "data"
+    },
+    "size": {
+      "type": "number"
+    },
+    "history": {
+      "type": "data"
+    },
+    "red": {
+      "type": "image"
+    },
+    "green": {
+      "type": "image"
+    },
+    "blue": {
+      "type": "image"
+    },
+    "white": {
+      "type": "image"
+    },
+    "black": {
+      "type": "image"
+    }
+  }
+}

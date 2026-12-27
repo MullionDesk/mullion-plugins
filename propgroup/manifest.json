@@ -1,0 +1,39 @@
+{
+  "id": "propgroup",
+  "name": "Variable Group",
+  "version": "1.0.0",
+  "description": "A group of variables -- a layer of groups and named values of a kind -- with the picked one shown, and edited, in a Preview beside it.",
+  "api": "1.0",
+  "translations": "i18n.json",
+  "styles": [],
+  "actions": [
+    "pick.json",
+    "setvariable.json"
+  ],
+  "items": [
+    "editor.json"
+  ],
+  "apps": [
+    "app.json"
+  ],
+  "scripts": [
+    "scripts.js"
+  ],
+  "permissions": [
+    "items:read"
+  ],
+  "provides": {
+    "itemTypes": [
+      "propgroup.editor"
+    ],
+    "actions": [
+      "propgroup.pick",
+      "propgroup.setVariable"
+    ],
+    "permissions": []
+  },
+  "requires": [
+    "scratch"
+  ],
+  "license": "MIT"
+}

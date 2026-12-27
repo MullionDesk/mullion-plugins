@@ -1,0 +1,28 @@
+{
+  "id": "notepad",
+  "name": "Notepad",
+  "version": "3.0.0",
+  "description": "A text editor whose document and display options live in the layout. No files: the text is moved in and out through the shell's text card.",
+  "api": "1.0",
+  "translations": "i18n.json",
+  "items": [
+    "editor.json"
+  ],
+  "controls": [
+    "document.json"
+  ],
+  "apps": [
+    "editor.json"
+  ],
+  "permissions": [],
+  "provides": {
+    "itemTypes": [
+      "notepad.editor"
+    ],
+    "controls": [
+      "notepad.document"
+    ]
+  },
+  "requires": [],
+  "license": "MIT"
+}

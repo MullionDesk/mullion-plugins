@@ -1,0 +1,101 @@
+{
+  "id": "comfyrun",
+  "name": "ComfyUI",
+  "version": "1.1.0",
+  "description": "What ComfyUI is used with. The Model Manager: the model files ComfyUI reads, in one list, with what each is for, and -- when asked -- where it came from (found by its SHA256 on Hugging Face and Civitai) and what was published there after it. And the run kit the baked apps are built on: templates that join a ComfyUI or Ollama workflow's fields to the blocks a tool needs, the run settings that send one to ComfyUI or Ollama (the run history is the shell core's).",
+  "api": "1.1",
+  "items": [
+    "modelmanager.json"
+  ],
+  "apps": [
+    "modelmanager.json"
+  ],
+  "sources": [
+    "modelsguide.json",
+    "modelsready.json",
+    "modelswaiting.json"
+  ],
+  "actions": [
+    "modelsidentify.json",
+    "modelslater.json",
+    "modelsopen.json",
+    "modelsrescan.json"
+  ],
+  "controls": [
+    "loralist.json",
+    "problems.json",
+    "output.json",
+    "settings.json"
+  ],
+  "types": [
+    "template.json",
+    "runpreset.json",
+    "loras.json",
+    "modelfile.json"
+  ],
+  "scripts": [
+    "scripts.js"
+  ],
+  "services": [
+    "results.json"
+  ],
+  "uses": {
+    "libraries": [
+      "prompt.tags"
+    ]
+  },
+  "libraries": {
+    "run": "runlib.js",
+    "cards": "cards.js"
+  },
+  "translations": "i18n.json",
+  "permissions": [
+    "store:read",
+    "comfy:run",
+    "ollama:run",
+    "comfy:models",
+    "open:huggingface.co",
+    "open:civitai.com"
+  ],
+  "provides": {
+    "libraries": [
+      "comfyrun.run",
+      "comfyrun.cards"
+    ],
+    "itemTypes": [
+      "models.manager"
+    ],
+    "valueTypes": [
+      "comfyrun.template",
+      "comfyrun.runpreset",
+      "comfyrun.loras",
+      "comfyrun.modelfile"
+    ],
+    "points": [],
+    "actions": [
+      "comfyrun.models.identify",
+      "comfyrun.models.later",
+      "comfyrun.models.open",
+      "comfyrun.models.rescan"
+    ],
+    "permissions": [
+      "comfyrun:results"
+    ],
+    "skins": [],
+    "sources": [
+      "comfyrun.models.guide",
+      "comfyrun.models.ready",
+      "comfyrun.models.waiting"
+    ],
+    "controls": [
+      "comfyrun.loralist",
+      "comfyrun.problems",
+      "comfyrun.output",
+      "comfyrun.settings"
+    ]
+  },
+  "requires": [
+    "prompt"
+  ],
+  "license": "MIT"
+}

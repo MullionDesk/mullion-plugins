@@ -1,0 +1,19 @@
+{
+  "id": "comfyrun.modelfile",
+  "label": "models.vtype.file",
+  "icon": "box",
+  "storable": false,
+  "port": false,
+  "fields": {
+    "id": {
+      "type": "string"
+    },
+    "primary": {
+      "type": "string"
+    },
+    "secondary": {
+      "type": "string"
+    }
+  },
+  "defaultControl": "summary"
+}

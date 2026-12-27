@@ -1,0 +1,113 @@
+// Image Generation -- the prompt in, a picture out, with four engines: Anima, Anima with a reference picture, Qwen-Image 2512 and
+// Qwen-Image 2.1. The item declares every setting of an engine as a property, active in the engines that have it (Anima and
+// Anima + reference share theirs; the number of pictures is every engine's); the engine's builder (scripts.js) says which node
+// input each goes to. The LoRAs are a property of each engine too. The run is the comfyrun library's (lib:comfyrun.run), and the
+// screen is comfyrun's controls.
+{
+  "id": "t2i.generator",
+  "label": "t2i.item.generator",
+  "icon": "image",
+  "standalone": true,
+  "permissions": ["comfy:run", "fs:media", "ollama:run", "store:read", "store:write", "window:write", "services:read", "services:write", "layout:place", "items:read", "app:read", "runs:history"],
+  "modes": { "by": "engine" },
+  "defaultPreset": "default.json",
+  "properties": {
+    "engine": {"label": "comfyrun.prop.engine", "type": "enum", "control": "select", "options": [
+      {"value": "anima", "label": "t2i.engine.anima"}, {"value": "anima_ref", "label": "t2i.engine.animaRef"},
+      {"value": "qwen", "label": "t2i.engine.qwen"}, {"value": "qwen21", "label": "t2i.engine.qwen21"}], "actions": {"run": "engine"}},
+    "parts": {"label": "comfyrun.prop.parts", "type": "list", "each": {"type": "prompt.slot"}, "actions": {"run": "parts"}},
+    "negativeParts": {"label": "comfyrun.prop.negativeParts", "type": "list", "each": {"type": "prompt.slot"}, "actions": {"run": "negativeParts"}},
+    "promptText": {"label": "comfyrun.prop.promptText", "type": "string", "control": "texteditor", "placeholder": "comfyrun.placeholder.promptText", "actions": {"run": "promptText"}},
+    "negativeText": {"label": "comfyrun.prop.negativeText", "type": "string", "control": "texteditor", "placeholder": "comfyrun.placeholder.negativeText", "actions": {"run": "negativeText"}},
+    "image": {"label": "comfyrun.prop.image", "type": "image", "control": "imagebox", "maxBytes": 4194304, "modes": ["anima_ref"], "actions": {"run": "image"}},
+    "imageName": {"label": "comfyrun.prop.imageName", "type": "string", "modes": ["anima_ref"], "actions": {"run": "imageName"}},
+    "size": {"label": "comfyrun.prop.size", "type": "image_size", "control": "preset", "actions": {"run": "size"}},
+    "seed": {"label": "comfyrun.prop.seed", "type": "number", "min": 0, "step": 1, "actions": {"run": "seed"}},
+    "randomSeed": {"label": "comfyrun.prop.randomSeed", "type": "boolean", "actions": {"run": "randomSeed"}},
+    "views": {"label": "comfyrun.prop.views", "type": "data"},
+    "settings": {"label": "comfyrun.prop.settings", "type": "data", "actions": {"run": "settings"}},
+    "results": {"label": "comfyrun.prop.results", "type": "data"},
+    "showDetails": {"label": "comfyrun.prop.showDetails", "type": "boolean"},
+    "animaModel": {"type": "string", "modes": ["anima", "anima_ref"], "actions": {"run": "animaModel"}},
+    "animaClip": {"type": "string", "modes": ["anima", "anima_ref"], "actions": {"run": "animaClip"}},
+    "animaVae": {"type": "string", "modes": ["anima", "anima_ref"], "actions": {"run": "animaVae"}},
+    "animaSteps": {"type": "number", "step": 1, "modes": ["anima", "anima_ref"], "actions": {"run": "animaSteps"}},
+    "animaCfg": {"type": "number", "modes": ["anima", "anima_ref"], "actions": {"run": "animaCfg"}},
+    "animaSampler": {"type": "string", "modes": ["anima", "anima_ref"], "actions": {"run": "animaSampler"}},
+    "animaScheduler": {"type": "string", "modes": ["anima", "anima_ref"], "actions": {"run": "animaScheduler"}},
+    "animaDenoise": {"type": "number", "control": "slider", "min": 0, "max": 1, "step": 0.01, "modes": ["anima", "anima_ref"], "actions": {"run": "animaDenoise"}},
+    "batchSize": {"type": "number", "step": 1, "actions": {"run": "batchSize"}},
+    "animaRefAdapter": {"type": "string", "modes": ["anima_ref"], "actions": {"run": "animaRefAdapter"}},
+    "animaRefStrength": {"type": "number", "control": "slider", "min": 0, "max": 2, "step": 0.05, "modes": ["anima_ref"], "actions": {"run": "animaRefStrength"}},
+    "animaRefWeight": {"type": "number", "control": "slider", "min": 0, "max": 2, "step": 0.05, "modes": ["anima_ref"], "actions": {"run": "animaRefWeight"}},
+    "animaRefMode": {"type": "string", "modes": ["anima_ref"], "actions": {"run": "animaRefMode"}},
+    "animaRefCaption": {"type": "string", "modes": ["anima_ref"], "actions": {"run": "animaRefCaption"}},
+    "animaRefGuidanceOn": {"type": "boolean", "modes": ["anima_ref"], "actions": {"run": "animaRefGuidanceOn"}},
+    "animaRefGuidance": {"type": "number", "modes": ["anima_ref"], "actions": {"run": "animaRefGuidance"}},
+    "animaRefEnd": {"type": "number", "modes": ["anima_ref"], "actions": {"run": "animaRefEnd"}},
+    "animaRefCorrection": {"type": "string", "modes": ["anima_ref"], "actions": {"run": "animaRefCorrection"}},
+    "animaRefMegapixels": {"type": "number", "modes": ["anima_ref"], "actions": {"run": "animaRefMegapixels"}},
+    "qwenModel": {"type": "string", "modes": ["qwen"], "actions": {"run": "qwenModel"}},
+    "qwenClip": {"type": "string", "modes": ["qwen"], "actions": {"run": "qwenClip"}},
+    "qwenVae": {"type": "string", "modes": ["qwen"], "actions": {"run": "qwenVae"}},
+    "qwenShift": {"type": "number", "modes": ["qwen"], "actions": {"run": "qwenShift"}},
+    "qwenSteps": {"type": "number", "step": 1, "modes": ["qwen"], "actions": {"run": "qwenSteps"}},
+    "qwenCfg": {"type": "number", "modes": ["qwen"], "actions": {"run": "qwenCfg"}},
+    "qwenSampler": {"type": "string", "modes": ["qwen"], "actions": {"run": "qwenSampler"}},
+    "qwenScheduler": {"type": "string", "modes": ["qwen"], "actions": {"run": "qwenScheduler"}},
+    "qwen21Model": {"type": "string", "modes": ["qwen21"], "actions": {"run": "qwen21Model"}},
+    "qwen21Clip": {"type": "string", "modes": ["qwen21"], "actions": {"run": "qwen21Clip"}},
+    "qwen21Vae": {"type": "string", "modes": ["qwen21"], "actions": {"run": "qwen21Vae"}},
+    "qwen21Cache": {"type": "string", "modes": ["qwen21"], "actions": {"run": "qwen21Cache"}},
+    "qwen21Steps": {"type": "number", "step": 1, "modes": ["qwen21"], "actions": {"run": "qwen21Steps"}},
+    "qwen21Sigmas": {"type": "string", "modes": ["qwen21"], "actions": {"run": "qwen21Sigmas"}},
+    "qwen21Cfg": {"type": "number", "modes": ["qwen21"], "actions": {"run": "qwen21Cfg"}},
+    "qwen21Sampler": {"type": "string", "modes": ["qwen21"], "actions": {"run": "qwen21Sampler"}},
+    "qwen21Scheduler": {"type": "string", "modes": ["qwen21"], "actions": {"run": "qwen21Scheduler"}},
+    "animaLoras": {"label": "t2i.set.loras", "type": "comfyrun.loras", "modes": ["anima", "anima_ref"], "actions": {"run": "animaLoras"}},
+    "qwenLoras": {"label": "t2i.set.loras", "type": "comfyrun.loras", "modes": ["qwen"], "actions": {"run": "qwenLoras"}},
+    "qwen21Loras": {"label": "t2i.set.loras", "type": "comfyrun.loras", "modes": ["qwen21"], "actions": {"run": "qwen21Loras"}}
+  },
+  "derived": {
+    "template": {"label": "comfyrun.prop.template", "type": "comfyrun.template", "from": {"script": "t2i.template"}},
+    "promptLine": {"label": "comfyrun.prop.promptLine", "type": "string", "from": {"script": "t2i.promptLine"}},
+    "negativeLine": {"label": "comfyrun.prop.negativeLine", "type": "string", "from": {"script": "t2i.negativeLine"}},
+    "output": {"label": "comfyrun.prop.output", "type": "image", "control": "imagecard", "from": {"script": "t2i.output"}},
+    "outputs": {"label": "comfyrun.prop.outputs", "type": "list", "each": {"type": "picture"}, "from": {"script": "t2i.outputs"}}
+  },
+  "actions": {
+    "run": {
+      "use": "t2i.run",
+      "outputs": {"seed": "seed", "results": "results"}
+    },
+    "clear": {"use": "set", "with": {"results": []}},
+    "restore": {"use": "t2i.restore", "inputs": {"entry": {"payload": "value"}}}
+  },
+  "drop": {"kind": "comfyrun.run:t2i.generator", "label": "comfyrun.port.restore", "action": "restore"},
+  "layout": [
+    {"control": "section", "key": "output", "options": {"label": ""}, "layout": [
+      {"control": "comfyrun.output", "key": "output", "options": {"results": {"bind": "results"}, "views": {"bind": "views"}, "run": "run", "clear": "clear"}}
+    ]},
+    {"control": "props", "key": "engine", "options": {"entries": ["engine"]}},
+    {"control": "comfyrun.problems", "key": "problems", "options": {"template": {"bind": "template"}, "settings": {"bind": "settings"}}},
+    {"control": "section", "key": "parts-prompts", "options": {"label": "comfyrun.section.inputPrompt"}, "layout": [
+      {"control": "texteditor", "key": "text-prompts", "options": {"value": {"bind": "promptText"}}}
+    ]},
+    {"switch": {"bind": "engine"}, "cases": {"anima_ref": [
+      {"control": "section", "key": "image", "options": {"label": "t2i.section.reference"}, "layout": [
+        {"control": "imageinput", "key": "image", "options": {"value": {"bind": "image"}, "name": {"bind": "imageName"}}}
+      ]}
+    ]}},
+    {"control": "props", "key": "size", "options": {"entries": ["size"]}},
+    {"control": "section", "key": "settings", "options": {"label": ""}, "layout": [
+      {"control": "props", "key": "details-toggle", "options": {"entries": ["showDetails"]}}
+    ]},
+    {"control": "section", "key": "parts-negative_prompts", "options": {"label": "comfyrun.block.negative_prompts"}, "visible": {"bind": "showDetails"}, "layout": [
+      {"control": "texteditor", "key": "text-negative_prompts", "options": {"value": {"bind": "negativeText"}}}
+    ]},
+    {"control": "comfyrun.settings", "key": "details", "visible": {"bind": "showDetails"}, "options": {
+      "template": {"bind": "template"}, "values": {"bind": "settings"}, "seed": {"bind": "seed"}, "randomSeed": {"bind": "randomSeed"},
+      "loras": {"anima": {"bind": "animaLoras"}, "anima_ref": {"bind": "animaLoras"}, "qwen": {"bind": "qwenLoras"}, "qwen21": {"bind": "qwen21Loras"}}
+    }}
+  ]
+}

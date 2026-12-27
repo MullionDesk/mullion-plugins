@@ -1,0 +1,26 @@
+{
+  "en": {
+    "scratch.plugin.name": "Scratch Board",
+    "scratch.plugin.description": "Keeps copied property values for a while, each with a name.",
+    "scratch.item.board": "Scratch Board",
+    "scratch.prop.entries": "Items",
+    "scratch.copied.title": "Clipboard",
+    "scratch.prop.copied": "Copied",
+    "scratch.prop.empty": "Empty",
+    "scratch.prop.hasCopied": "Something copied",
+    "scratch.copied.empty": "Take a grip and press Copy on itself",
+    "scratch.status.failed": "Failed: {error}"
+  },
+  "ja": {
+    "scratch.plugin.name": "仮置き場",
+    "scratch.plugin.description": "コピーしたプロパティの値に名前を付けて、しばらく置いておけます。",
+    "scratch.item.board": "仮置き場",
+    "scratch.prop.entries": "置いた項目",
+    "scratch.copied.title": "クリップボード",
+    "scratch.prop.copied": "コピー中",
+    "scratch.prop.empty": "空",
+    "scratch.prop.hasCopied": "コピーあり",
+    "scratch.copied.empty": "グリップを掴んで、そのプロパティの「コピー」を押す",
+    "scratch.status.failed": "失敗しました: {error}"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "comfyrun.models.open",
+  "permissions": ["comfy:models", "open:huggingface.co", "open:civitai.com"],
+  "params": { "id": { "type": "string" } },
+  "results": {},
+  "requires": { "id": "nonEmpty" }
+}

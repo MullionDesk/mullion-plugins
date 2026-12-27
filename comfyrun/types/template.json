@@ -1,0 +1,12 @@
+{
+  "id": "comfyrun.template",
+  "label": "comfyrun.vtype.template",
+  "icon": "puzzle",
+  "fields": {
+    "name": { "type": "string", "label": "comfyrun.field.name" },
+    "tool": { "type": "string", "label": "comfyrun.field.tool" }
+  },
+  "groups": { "label": "comfyrun.field.tool", "field": "tool" },
+  "format": { "field": "name" },
+  "defaultControl": "summary"
+}

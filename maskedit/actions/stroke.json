@@ -1,0 +1,47 @@
+{
+  "id": "maskedit.stroke",
+  "concurrency": "queue",
+  "params": {
+    "red": {
+      "type": "image"
+    },
+    "green": {
+      "type": "image"
+    },
+    "blue": {
+      "type": "image"
+    },
+    "white": {
+      "type": "image"
+    },
+    "black": {
+      "type": "image"
+    },
+    "history": {
+      "type": "data"
+    },
+    "edit": {
+      "type": "data"
+    }
+  },
+  "results": {
+    "red": {
+      "type": "image"
+    },
+    "green": {
+      "type": "image"
+    },
+    "blue": {
+      "type": "image"
+    },
+    "white": {
+      "type": "image"
+    },
+    "black": {
+      "type": "image"
+    },
+    "history": {
+      "type": "data"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "tagdict.dictionary",
+  "label": "tagdict.vtype.dictionary",
+  "icon": "book",
+  "storable": false,
+  "port": false,
+  "fields": {
+    "label": {
+      "type": "string"
+    }
+  },
+  "defaultControl": "summary"
+}

@@ -1,0 +1,81 @@
+{
+  "id": "clock.face",
+  "label": "clock.item.face",
+  "icon": "clock",
+  "standalone": true,
+  "fillsWindow": true,
+  "permissions": [
+    "window:write"
+  ],
+  "defaultPreset": "face/default.json",
+  "properties": {
+    "mode": {
+      "type": "enum",
+      "options": [
+        {
+          "value": "digital",
+          "label": "clock.opt.digital"
+        },
+        {
+          "value": "analog",
+          "label": "clock.opt.analog"
+        }
+      ]
+    },
+    "hours": {
+      "type": "enum",
+      "options": [
+        {
+          "value": "h24",
+          "label": "clock.opt.h24"
+        },
+        {
+          "value": "h12",
+          "label": "clock.opt.h12"
+        }
+      ]
+    },
+    "seconds": {
+      "type": "boolean"
+    },
+    "caption": {
+      "type": "string"
+    }
+  },
+  "actions": {
+    "settings": {
+      "use": "open",
+      "with": {
+        "screen": "clock.settings",
+        "share": [
+          "mode",
+          "hours",
+          "seconds",
+          "caption"
+        ]
+      }
+    }
+  },
+  "layout": [
+    {
+      "control": "clock.face",
+      "key": "face",
+      "options": {
+        "mode": {
+          "bind": "mode"
+        },
+        "hours": {
+          "bind": "hours"
+        },
+        "seconds": {
+          "bind": "seconds"
+        },
+        "caption": {
+          "bind": "caption"
+        },
+        "settings": "settings",
+        "grow": true
+      }
+    }
+  ]
+}

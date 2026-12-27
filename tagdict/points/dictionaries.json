@@ -1,0 +1,8 @@
+{
+  "id": "tagdict.dictionaries",
+  "label": "tagdict.prop.dictionary",
+  "each": {
+    "type": "tagdict.dictionary"
+  },
+  "data": true
+}

@@ -1,0 +1,17 @@
+{
+  "id": "comfyrun.problems",
+  "writes": false,
+  "label": "comfyrun.control.problems",
+  "extends": "nodes",
+  "standalone": true,
+  "script": true,
+  "drawnBy": "host",
+  "inBody": true,
+  "probe": true,
+  "why": "what a run template still lacks: the blocks its tool needs that no field of its workflow fills; its probe is what the window's connected-software rows check of the server it runs on, and of Ollama for the model named (ollama) where the item asks one",
+  "params": {
+    "template": { "type": "data", "bind": "read" },
+    "settings": { "type": "data", "bind": "read" },
+    "ollama": { "type": "string", "bind": "read" }
+  }
+}

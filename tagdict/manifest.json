@@ -1,0 +1,69 @@
+{
+  "id": "tagdict",
+  "name": "Tag Dictionary",
+  "version": "1.0.0",
+  "description": "What each tag of a tagger's vocabulary means: its definition, the tag groups it is listed in, its other names. Read from a dictionary the person made (tools/tagdict) or one another plugin brings; a window to look tags up in (with a Preview that reads the one picked), and the lookup other apps use to explain tags to a model.",
+  "api": "1.7",
+  "translations": "i18n.json",
+  "types": [
+    "entry.json",
+    "dictionary.json"
+  ],
+  "items": [
+    "viewer.json"
+  ],
+  "controls": [],
+  "apps": [
+    "viewer.json"
+  ],
+  "services": [
+    "read.json"
+  ],
+  "scripts": [
+    "scripts.js"
+  ],
+  "permissions": [
+    "tagdict:read",
+    "fs:own",
+    "ollama:run",
+    "saved:prompt.tag",
+    "launcher:open"
+  ],
+  "libraries": {
+    "names": "names.js",
+    "store": "store.js"
+  },
+  "provides": {
+    "libraries": [
+      "tagdict.names",
+      "tagdict.store"
+    ],
+    "itemTypes": [
+      "tagdict.viewer"
+    ],
+    "valueTypes": [
+      "tagdict.tag",
+      "tagdict.dictionary"
+    ],
+    "controls": [],
+    "permissions": [
+      "tagdict:read"
+    ],
+    "skins": [],
+    "sources": [],
+    "points": [
+      "tagdict.dictionaries"
+    ]
+  },
+  "requires": [],
+  "points": [
+    "dictionaries.json"
+  ],
+  "contributes": [
+    {
+      "point": "tagdict.dictionaries",
+      "file": "dictionaries.json"
+    }
+  ],
+  "license": "MIT"
+}

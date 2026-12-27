@@ -1,0 +1,6 @@
+{
+  "id": "comfyrun:results",
+  "functions": {
+    "keep": { "params": { "ref": { "type": "data" } }, "result": { "type": "data" } }
+  }
+}

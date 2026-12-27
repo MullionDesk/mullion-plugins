@@ -1,0 +1,22 @@
+{
+  "id": "comfyrun.runpreset",
+  "label": "comfyrun.vtype.runpreset",
+  "icon": "sliders",
+  "fields": {
+    "app": { "type": "string", "label": "comfyrun.field.app" },
+    "template": { "type": "string", "label": "comfyrun.prop.template" },
+    "summary": { "type": "string", "label": "comfyrun.field.summary" },
+    "run": { "type": "data" },
+    "results": { "type": "data" }
+  },
+  "defaultControl": "summary",
+  "groups": { "label": "comfyrun.field.app", "field": "app", "as": "itemLabel" },
+  "format": { "use": "join", "parts": [{ "field": "app", "as": "itemLabel" }, { "field": "summary", "before": " · " }], "with": "", "none": "comfyrun.vtype.runpreset" },
+  "presetPreview": { "use": "worker" },
+  "presetEditor": [
+    { "field": "app", "as": "itemLabel" },
+    { "field": "template", "readonly": true },
+    { "field": "summary", "readonly": true },
+    { "propertiesOf": "app", "in": "run", "summaryTo": "summary", "summaryFrom": ["promptText", "text", "imageName"] }
+  ]
+}

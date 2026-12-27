@@ -1,0 +1,9 @@
+// An entry of the run history dropped on the item: the run it was set up with put back (lib:comfyrun.run).
+{
+  "id": "imageedit.restore",
+  "permissions": [],
+  "params": {
+    "entry": {"type": "data"}
+  },
+  "results": {}
+}

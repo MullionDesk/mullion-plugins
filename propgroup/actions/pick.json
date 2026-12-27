@@ -1,0 +1,15 @@
+{
+  "id": "propgroup.pick",
+  "concurrency": "queue",
+  "permissions": [],
+  "params": {
+    "value": {
+      "type": "string"
+    }
+  },
+  "results": {
+    "picked": {
+      "type": "string"
+    }
+  }
+}

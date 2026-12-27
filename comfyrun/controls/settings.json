@@ -1,0 +1,18 @@
+{
+  "id": "comfyrun.settings",
+  "writes": true,
+  "label": "comfyrun.control.settings",
+  "extends": "nodes",
+  "standalone": true,
+  "script": true,
+  "drawnBy": "host",
+  "inBody": true,
+  "why": "the settings a run template opens up, its LoRAs and the seed: which rows there are depends on the template",
+  "params": {
+    "template": { "type": "data", "bind": "read" },
+    "values": { "type": "data", "bind": "readwrite" },
+    "seed": { "type": "data", "bind": "readwrite" },
+    "randomSeed": { "type": "boolean", "bind": "readwrite" },
+    "loras": { "type": "data", "bind": "readwrite" }
+  }
+}

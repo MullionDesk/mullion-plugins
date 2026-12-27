@@ -1,0 +1,16 @@
+{
+  "type": "itempreset",
+  "name": "Default",
+  "value": {
+    "item": "maskedit.editor",
+    "values": {
+      "background": "white",
+      "layer": "white",
+      "tool": "brush",
+      "size": 32,
+      "shown": ["image", "red", "green", "blue", "white", "black"],
+      "view": { "zoom": 1, "x": 0, "y": 0 },
+      "history": { "past": [], "future": [] }
+    }
+  }
+}

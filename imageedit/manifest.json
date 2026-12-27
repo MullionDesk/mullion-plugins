@@ -1,0 +1,62 @@
+{
+  "id": "imageedit",
+  "name": "Image Edit",
+  "version": "2.0.1",
+  "description": "Change a picture by saying what to change, with further pictures to take things from. Four engines: Qwen-Image 2.1, Qwen-Image-Edit, Anima (redraws only a masked part), and background removal (BiRefNet).",
+  "api": "1.0",
+  "translations": "i18n.json",
+  "items": [
+    "imageedit.json"
+  ],
+  "actions": [
+    "run.json",
+    "restore.json"
+  ],
+  "apps": [
+    "imageedit.json"
+  ],
+  "assets": [],
+  "scripts": [
+    "scripts.js"
+  ],
+  "styles": [],
+  "permissions": [
+    "layout:place",
+    "comfy:run",
+    "fs:media",
+    "ollama:run",
+    "store:read",
+    "store:write",
+    "window:write",
+    "services:read",
+    "services:write",
+    "items:read",
+    "app:read",
+    "runs:history"
+  ],
+  "uses": {
+    "libraries": [
+      "comfyrun.run",
+      "comfyrun.cards"
+    ]
+  },
+  "provides": {
+    "itemTypes": [
+      "imageedit.editor"
+    ],
+    "actions": [
+      "imageedit.run",
+      "imageedit.restore"
+    ],
+    "valueTypes": [],
+    "controls": [],
+    "permissions": [],
+    "skins": []
+  },
+  "requires": [
+    "comfyrun",
+    "prompt",
+    "maskedit"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,326 @@
+{
+ "format": 1,
+ "plugins": [
+  {
+   "id": "clock",
+   "name": "Clock",
+   "version": "2.0.0",
+   "api": "1.0",
+   "zip": "https://github.com/MullionDesk/mullion-plugins/releases/download/v1/clock-2.0.0.zip",
+   "sha256": "0c3b5132b9a84c5a997cea12bbe22fe1dd98ad8cb565ed3bac6f810a3c35998e",
+   "size": 5625,
+   "description": "A clock face: the smallest thing Mullion loads from outside its core.",
+   "license": "MIT",
+   "requires": [],
+   "services": [],
+   "permissions": [
+    "window:write"
+   ],
+   "recommended": true,
+   "translations": {
+    "en": {
+     "name": "Clock",
+     "description": "Shows the time, digital or analog."
+    },
+    "ja": {
+     "name": "時計",
+     "description": "時刻をデジタルかアナログで表示します。"
+    }
+   }
+  },
+  {
+   "id": "comfyrun",
+   "name": "ComfyUI",
+   "version": "1.1.0",
+   "api": "1.1",
+   "zip": "https://github.com/MullionDesk/mullion-plugins/releases/download/v1/comfyrun-1.1.0.zip",
+   "sha256": "4b0732053242f2850f1ec2d06b594fe9c852137b53d24665295047d7df54e764",
+   "size": 100080,
+   "description": "What ComfyUI is used with. The Model Manager: the model files ComfyUI reads, in one list, with what each is for, and -- when asked -- where it came from (found by its SHA256 on Hugging Face and Civitai) and what was published there after it. And the run kit the baked apps are built on: templates that join a ComfyUI or Ollama workflow's fields to the blocks a tool needs, the run settings that send one to ComfyUI or Ollama (the run history is the shell core's).",
+   "license": "MIT",
+   "requires": [
+    "prompt"
+   ],
+   "services": [],
+   "permissions": [
+    "store:read",
+    "comfy:run",
+    "ollama:run",
+    "comfy:models",
+    "open:huggingface.co",
+    "open:civitai.com"
+   ],
+   "recommended": false,
+   "translations": {
+    "en": {
+     "name": "ComfyUI",
+     "description": "What image generation and other plugins need to use ComfyUI. Comes with Model Manager, a list of the model files ComfyUI has."
+    },
+    "ja": {
+     "name": "ComfyUI",
+     "description": "画像生成などのプラグインが ComfyUI を使うために必要です。ComfyUI のモデルファイルを一覧で見られる「モデル管理」も入っています。"
+    }
+   }
+  },
+  {
+   "id": "imageedit",
+   "name": "Image Edit",
+   "version": "2.0.1",
+   "api": "1.0",
+   "zip": "https://github.com/MullionDesk/mullion-plugins/releases/download/v1/imageedit-2.0.1.zip",
+   "sha256": "fdf384c09a9bac02b27273ca689a07f4f82c32239fe4fb9a31c0d3907d2ec3b0",
+   "size": 15930,
+   "description": "Change a picture by saying what to change, with further pictures to take things from. Four engines: Qwen-Image 2.1, Qwen-Image-Edit, Anima (redraws only a masked part), and background removal (BiRefNet).",
+   "license": "MIT",
+   "requires": [
+    "comfyrun",
+    "prompt",
+    "maskedit"
+   ],
+   "services": [],
+   "permissions": [
+    "layout:place",
+    "comfy:run",
+    "fs:media",
+    "ollama:run",
+    "store:read",
+    "store:write",
+    "window:write",
+    "services:read",
+    "services:write",
+    "items:read",
+    "app:read",
+    "runs:history"
+   ],
+   "recommended": true,
+   "translations": {
+    "en": {
+     "name": "Image Edit",
+     "description": "Edits a picture as you describe, with ComfyUI. Can also redraw one part, or remove the background."
+    },
+    "ja": {
+     "name": "画像編集",
+     "description": "変えたいことを文章で伝えて、ComfyUI で画像を編集します。一部だけの描き直しや、背景の削除もできます。"
+    }
+   }
+  },
+  {
+   "id": "maskedit",
+   "name": "Mask Editor",
+   "version": "1.0.0",
+   "api": "1.0",
+   "zip": "https://github.com/MullionDesk/mullion-plugins/releases/download/v1/maskedit-1.0.0.zip",
+   "sha256": "0443196076626a05d9942f6dc97a689418f4584d5101ea48751e72510174e403",
+   "size": 17978,
+   "description": "A small painting item: the picture to work on (taken in, always drawn, never painted) and two layers of its own, an RGB layer (painted in colour) and a BW layer (the mask: white is where something is to be done). A dropdown picks the layer drawn on (brush, eraser, a size; or the hand, which moves the sheet and whose slider is the zoom), a switch each shows or hides a layer. The ports are the item's own pictures (the input picture, the RGB layer, the mask) and the picture of what is shown now, hidden layers left out.",
+   "license": "MIT",
+   "requires": [],
+   "services": [],
+   "permissions": [
+    "store:read",
+    "store:write",
+    "fs:media"
+   ],
+   "recommended": false,
+   "translations": {
+    "en": {
+     "name": "Mask Editor",
+     "description": "Paints a mask over a picture, to choose the part Image Edit changes."
+    },
+    "ja": {
+     "name": "マスクエディタ",
+     "description": "画像の上にマスクを描きます。画像編集で、変える部分を選ぶときに使います。"
+    }
+   }
+  },
+  {
+   "id": "notepad",
+   "name": "Notepad",
+   "version": "3.0.0",
+   "api": "1.0",
+   "zip": "https://github.com/MullionDesk/mullion-plugins/releases/download/v1/notepad-3.0.0.zip",
+   "sha256": "d13c2b1e2a447df50009a264266c409b07d02b5863cfc85c0d0d53c2188b084c",
+   "size": 3250,
+   "description": "A text editor whose document and display options live in the layout. No files: the text is moved in and out through the shell's text card.",
+   "license": "MIT",
+   "requires": [],
+   "services": [],
+   "permissions": [],
+   "recommended": true,
+   "translations": {
+    "en": {
+     "name": "Notepad",
+     "description": "Writes notes, with find and replace."
+    },
+    "ja": {
+     "name": "メモ帳",
+     "description": "文章を書きとめます。検索と置換もできます。"
+    }
+   }
+  },
+  {
+   "id": "prompt",
+   "name": "Prompt Editor",
+   "version": "1.0.1",
+   "api": "1.0",
+   "zip": "https://github.com/MullionDesk/mullion-plugins/releases/download/v1/prompt-1.0.1.zip",
+   "sha256": "16b847e5a5c2be53b75d4d32d3537dd93b4aa267ac2e56775ba4410e30a2aafd",
+   "size": 30360,
+   "description": "Builds a prompt out of saved parts: a template of slots, each slot a shortlist with one of them chosen.",
+   "license": "MIT",
+   "requires": [
+    "tagdict"
+   ],
+   "services": [],
+   "permissions": [
+    "store:read",
+    "window:write",
+    "ollama:run",
+    "store:write",
+    "services:read",
+    "services:write",
+    "tagdict:read",
+    "runs:history"
+   ],
+   "recommended": false,
+   "translations": {
+    "en": {
+     "name": "Prompt Editor",
+     "description": "Puts saved prompts together into one. Ollama can also write them."
+    },
+    "ja": {
+     "name": "プロンプトエディタ",
+     "description": "保存したプロンプトを組み合わせて、1つのプロンプトを作ります。Ollama に書かせることもできます。"
+    }
+   }
+  },
+  {
+   "id": "propgroup",
+   "name": "Variable Group",
+   "version": "1.0.0",
+   "api": "1.0",
+   "zip": "https://github.com/MullionDesk/mullion-plugins/releases/download/v1/propgroup-1.0.0.zip",
+   "sha256": "4c009b31d381c279bb92b84e9ab793ff54c694d5275a4f2f07c52367696b8905",
+   "size": 6773,
+   "description": "A group of variables -- a layer of groups and named values of a kind -- with the picked one shown, and edited, in a Preview beside it.",
+   "license": "MIT",
+   "requires": [
+    "scratch"
+   ],
+   "services": [],
+   "permissions": [
+    "items:read"
+   ],
+   "recommended": false,
+   "translations": {
+    "en": {
+     "name": "Variable Group",
+     "description": "Names text, numbers and other values, and keeps them in groups."
+    },
+    "ja": {
+     "name": "変数グループ",
+     "description": "文字や数値などの値に名前を付けて、グループにまとめます。"
+    }
+   }
+  },
+  {
+   "id": "scratch",
+   "name": "Scratch Board",
+   "version": "3.0.0",
+   "api": "1.0",
+   "zip": "https://github.com/MullionDesk/mullion-plugins/releases/download/v1/scratch-3.0.0.zip",
+   "sha256": "149ea81906d63ed5cf795c762f62163334556b944118dec2c6b3134cbc963bf7",
+   "size": 4967,
+   "description": "Anything with a grip put down as named values; the property copied (a grip's own Copy) first, read only, named Clipboard.",
+   "license": "MIT",
+   "requires": [],
+   "services": [],
+   "permissions": [
+    "store:write"
+   ],
+   "recommended": false,
+   "translations": {
+    "en": {
+     "name": "Scratch Board",
+     "description": "Keeps copied property values for a while, each with a name."
+    },
+    "ja": {
+     "name": "仮置き場",
+     "description": "コピーしたプロパティの値に名前を付けて、しばらく置いておけます。"
+    }
+   }
+  },
+  {
+   "id": "t2i",
+   "name": "Text to Image",
+   "version": "2.0.1",
+   "api": "1.0",
+   "zip": "https://github.com/MullionDesk/mullion-plugins/releases/download/v1/t2i-2.0.1.zip",
+   "sha256": "c58bf2bbaec39ffecb34e1e9794c66dc5c5e7dbd679bde72e99330969d99d4e6",
+   "size": 13681,
+   "description": "Image generation with its ComfyUI workflow already in it: no workflow to import and no template to author, just the prompt, the size and run.",
+   "license": "MIT",
+   "requires": [
+    "comfyrun",
+    "prompt"
+   ],
+   "services": [],
+   "permissions": [
+    "layout:place",
+    "comfy:run",
+    "fs:media",
+    "ollama:run",
+    "store:read",
+    "store:write",
+    "window:write",
+    "services:read",
+    "services:write",
+    "items:read",
+    "app:read",
+    "runs:history"
+   ],
+   "recommended": true,
+   "translations": {
+    "en": {
+     "name": "Text to Image",
+     "description": "Makes pictures from text with ComfyUI. No workflow to prepare."
+    },
+    "ja": {
+     "name": "画像生成",
+     "description": "ComfyUI で、文章から画像を作ります。ワークフローの用意はいりません。"
+    }
+   }
+  },
+  {
+   "id": "tagdict",
+   "name": "Tag Dictionary",
+   "version": "1.0.0",
+   "api": "1.7",
+   "zip": "https://github.com/MullionDesk/mullion-plugins/releases/download/v1/tagdict-1.0.0.zip",
+   "sha256": "ea2282e28f4d66e7092bcdfedc2b0b2848b3fd42663b8b2be693fd6b51fe4b6e",
+   "size": 16493,
+   "description": "What each tag of a tagger's vocabulary means: its definition, the tag groups it is listed in, its other names. Read from a dictionary the person made (tools/tagdict) or one another plugin brings; a window to look tags up in (with a Preview that reads the one picked), and the lookup other apps use to explain tags to a model.",
+   "license": "MIT",
+   "requires": [],
+   "services": [],
+   "permissions": [
+    "tagdict:read",
+    "fs:own",
+    "ollama:run",
+    "saved:prompt.tag",
+    "launcher:open"
+   ],
+   "recommended": false,
+   "translations": {
+    "en": {
+     "name": "Tag Dictionary",
+     "description": "Looks up what image tags mean. The dictionary is not included: get one as another plugin, or make one."
+    },
+    "ja": {
+     "name": "タグ辞書",
+     "description": "画像のタグの意味を調べます。辞書は付いていません。別のプラグインとして入手するか、自分で作ります。"
+    }
+   }
+  }
+ ]
+}

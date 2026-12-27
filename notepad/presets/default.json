@@ -1,0 +1,12 @@
+{
+  "type": "itempreset",
+  "name": "Default",
+  "value": {
+    "item": "notepad.editor",
+    "values": {
+      "wrap": true,
+      "zoom": 100,
+      "stats": true
+    }
+  }
+}

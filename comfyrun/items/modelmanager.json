@@ -1,0 +1,280 @@
+{
+  "id": "models.manager",
+  "label": "models.item.manager",
+  "icon": "boxes",
+  "standalone": true,
+  "permissions": [
+    "comfy:models",
+    "open:huggingface.co",
+    "open:civitai.com"
+  ],
+  "presets": false,
+  "properties": {
+    "picked": {
+      "label": "models.prop.picked",
+      "type": "string"
+    },
+    "ready": {
+      "label": "models.item.manager",
+      "type": "boolean",
+      "source": "comfyrun.models.ready",
+      "readonly": true
+    },
+    "waiting": {
+      "label": "models.item.manager",
+      "type": "boolean",
+      "source": "comfyrun.models.waiting",
+      "readonly": true
+    },
+    "guide": {
+      "label": "models.item.manager",
+      "type": "string",
+      "source": "comfyrun.models.guide",
+      "readonly": true
+    }
+  },
+  "derived": {
+    "detail": {
+      "label": "models.prop.detail",
+      "type": "string",
+      "from": {
+        "script": "detail"
+      }
+    },
+    "results": {
+      "label": "models.section.results",
+      "type": "list",
+      "each": {
+        "type": "comfyrun.modelfile"
+      },
+      "view": {
+        "list": "files",
+        "size": 100
+      },
+      "from": {
+        "script": "results"
+      }
+    },
+    "hasPicked": {
+      "label": "models.prop.picked",
+      "type": "boolean",
+      "from": {
+        "script": "hasPicked"
+      }
+    },
+    "nonePicked": {
+      "label": "models.prop.picked",
+      "type": "boolean",
+      "from": {
+        "script": "nonePicked"
+      }
+    },
+    "pickedName": {
+      "label": "models.prop.picked",
+      "type": "string",
+      "from": {
+        "script": "pickedName"
+      }
+    },
+    "hasSource": {
+      "label": "models.prop.source",
+      "type": "boolean",
+      "from": {
+        "script": "hasSource"
+      }
+    }
+  },
+  "layout": [
+    {
+      "control": "card",
+      "key": "waiting",
+      "visible": {
+        "bind": "waiting"
+      },
+      "options": {
+        "label": "models.item.manager"
+      },
+      "slots": {
+        "tools": [
+          {
+            "key": "retry",
+            "verb": "refresh",
+            "title": "models.action.rescanTitle",
+            "action": "rescan"
+          }
+        ]
+      },
+      "layout": [
+        {
+          "control": "textbox",
+          "key": "guide",
+          "options": {
+            "value": {
+              "bind": "guide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "control": "list",
+      "key": "files",
+      "visible": {
+        "bind": "ready"
+      },
+      "options": {
+        "label": "models.section.results",
+        "count": true,
+        "of": {
+          "bind": "results"
+        },
+        "search": true,
+        "filters": [
+          {
+            "field": "kind",
+            "label": "models.prop.kind",
+            "icon": "folder"
+          },
+          {
+            "field": "family",
+            "label": "models.prop.family",
+            "icon": "diagram-3"
+          },
+          {
+            "field": "source",
+            "label": "models.prop.source",
+            "icon": "globe"
+          },
+          {
+            "field": "later",
+            "label": "models.prop.later",
+            "icon": "clock-history"
+          }
+        ]
+      },
+      "slots": {
+        "tools": [
+          {
+            "key": "identify",
+            "verb": "check",
+            "title": "models.action.identifyTitle",
+            "action": "identify",
+            "visible": {
+              "bind": "hasPicked"
+            }
+          },
+          {
+            "key": "laterOne",
+            "verb": "info",
+            "title": "models.action.laterOneTitle",
+            "action": "later",
+            "visible": {
+              "bind": "hasPicked"
+            }
+          },
+          {
+            "key": "laterAll",
+            "verb": "info",
+            "title": "models.action.laterAllTitle",
+            "action": "later",
+            "visible": {
+              "bind": "nonePicked"
+            }
+          },
+          {
+            "key": "open",
+            "verb": "external",
+            "title": "models.action.openTitle",
+            "action": "open",
+            "visible": {
+              "bind": "hasSource"
+            }
+          },
+          {
+            "key": "rescan",
+            "verb": "refresh",
+            "title": "models.action.rescanTitle",
+            "action": "rescan"
+          }
+        ],
+        "bars": [
+          [
+            {
+              "control": "card",
+              "key": "picked",
+              "visible": {
+                "bind": "hasPicked"
+              },
+              "options": {
+                "side": true,
+                "port": {
+                  "bind": "picked"
+                },
+                "discard": "unpick"
+              },
+              "layout": [
+                {
+                  "control": "textbox",
+                  "key": "name",
+                  "options": {
+                    "value": {
+                      "bind": "pickedName"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      "layout": [
+        {
+          "control": "picker",
+          "key": "list",
+          "options": {
+            "entries": {
+              "bind": "results"
+            },
+            "selected": {
+              "bind": "picked"
+            },
+            "value": {
+              "bind": "picked"
+            },
+            "bare": true,
+            "toggle": true
+          }
+        }
+      ]
+    }
+  ],
+  "actions": {
+    "identify": {
+      "use": "comfyrun.models.identify",
+      "inputs": {
+        "id": "picked"
+      }
+    },
+    "later": {
+      "use": "comfyrun.models.later",
+      "inputs": {
+        "id": "picked"
+      }
+    },
+    "open": {
+      "use": "comfyrun.models.open",
+      "inputs": {
+        "id": "picked"
+      }
+    },
+    "rescan": {
+      "use": "comfyrun.models.rescan"
+    },
+    "unpick": {
+      "use": "set",
+      "with": {
+        "picked": ""
+      }
+    }
+  }
+}

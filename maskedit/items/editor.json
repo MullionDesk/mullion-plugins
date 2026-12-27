@@ -1,0 +1,157 @@
+// Mask Editor -- a painting item: seven layers, each of its own. Bottom to top: a background (a colour), the picture to
+// work on (taken in, not painted) and five painted layers of a single colour each (red, green, blue, white, black:
+// the layer picked decides the colour). The card's bar: at the left the eye that shows or hides the layer drawn on and the dropdown that picks it; at the
+// right what goes with the layer picked: for the picture layer its input card (a card of one row), for the background
+// a dropdown of its colour (white, black or none), for a painted layer the tool (the brush, the eraser or the hand
+// that moves the sheet), a slider (the brush's size, the zoom for the hand, whose fit button shows then) and the button
+// that puts the layer back as it was at the start.
+{
+  "id": "maskedit.editor",
+  "label": "maskedit.item.editor",
+  "icon": "brush",
+  "standalone": true,
+  "permissions": ["store:read", "store:write", "fs:media"],
+  "presets": { "exclude": ["image", "red", "green", "blue", "white", "black", "rgb", "bw", "merged", "shown", "view", "history"] },
+  "defaultPreset": "default.json",
+  "properties": {
+    // The picture to work on; the sheet takes its size. A photograph is kept as a file (the property holds its address).
+    "image": { "type": "image", "keep": true },
+    // The painted layers: a picture each, painted in the colour of the layer, clear where nothing is.
+    "red": { "type": "image" },
+    "green": { "type": "image" },
+    "blue": { "type": "image" },
+    "white": { "type": "image" },
+    "black": { "type": "image" },
+    // What is made of them: the red, green and blue layers drawn together, and the mask (black, the white layer over it, the
+    // black layer over that: opaque, so a run can take it as it is).
+    "rgb": { "type": "image" },
+    "bw": { "type": "image" },
+    // The picture of what is shown now: the layers that are not hidden, drawn together.
+    "merged": { "type": "image" },
+    // What is drawn behind everything while the background layer is shown.
+    "background": {
+      "type": "enum", "options": [
+        { "value": "white", "label": "maskedit.bg.white" },
+        { "value": "black", "label": "maskedit.bg.black" },
+        { "value": "transparent", "label": "maskedit.bg.transparent" }
+      ]
+    },
+    "layer": {
+      "type": "enum", "options": [
+        { "value": "image", "label": "maskedit.layer.image" },
+        { "value": "background", "label": "maskedit.layer.background" },
+        { "value": "red", "label": "maskedit.layer.red" },
+        { "value": "green", "label": "maskedit.layer.green" },
+        { "value": "blue", "label": "maskedit.layer.blue" },
+        { "value": "white", "label": "maskedit.layer.white" },
+        { "value": "black", "label": "maskedit.layer.black" }
+      ]
+    },
+    "tool": {
+      "type": "enum", "options": [
+        { "value": "brush", "label": "maskedit.tool.brush", "icon": "brush" },
+        { "value": "eraser", "label": "maskedit.tool.eraser", "icon": "eraser" },
+        { "value": "move", "label": "maskedit.tool.move", "icon": "arrows-move" }
+      ]
+    },
+    "size": { "type": "number", "min": 1, "max": 400, "step": 1, "control": "slider" },
+    "shown": { "type": "data", "port": false },
+    "view": { "type": "data", "port": false },
+    "history": { "type": "data", "port": false }
+  },
+  "derived": {
+    "layerChoices": { "type": "data", "label": "maskedit.prop.layer", "from": { "script": "maskedit.layerChoices" } },
+    "backgroundChoices": { "type": "data", "label": "maskedit.prop.background", "from": { "script": "maskedit.backgroundChoices" } },
+    "layerName": { "type": "string", "label": "maskedit.prop.layer", "from": { "script": "maskedit.layerName" } },
+    "shownNow": { "type": "boolean", "label": "maskedit.prop.shown", "from": { "script": "maskedit.shownNow" } },
+    "onImage": { "type": "boolean", "label": "maskedit.prop.image", "from": { "script": "maskedit.onImage" } },
+    "onBackground": { "type": "boolean", "label": "maskedit.prop.background", "from": { "script": "maskedit.onBackground" } },
+    "hasTools": { "type": "boolean", "label": "maskedit.prop.tool", "from": { "script": "maskedit.hasTools" } },
+    "resetShown": { "type": "boolean", "from": { "script": "maskedit.hasTools" } },
+    "sizeShown": { "type": "boolean", "label": "maskedit.prop.size", "from": { "script": "maskedit.sizeShown" } },
+    "zoomShown": { "type": "boolean", "label": "maskedit.prop.zoom", "from": { "script": "maskedit.zoomShown" } },
+    "zoom": { "type": "number", "from": { "script": "maskedit.zoom" }, "writable": true },
+    "noUndo": { "type": "boolean", "label": "maskedit.prop.history", "from": { "script": "maskedit.noUndo" } },
+    "noRedo": { "type": "boolean", "label": "maskedit.prop.history", "from": { "script": "maskedit.noRedo" } }
+  },
+  "actions": {
+    "stroke": { "use": "maskedit.stroke", "inputs": { "red": "red", "green": "green", "blue": "blue", "white": "white", "black": "black", "history": "history", "edit": { "payload": "value" } }, "outputs": ["red", "green", "blue", "white", "black", "history"] },
+    "undo": { "use": "maskedit.history", "inputs": ["history"], "with": { "direction": -1 }, "outputs": ["red", "green", "blue", "white", "black", "history"] },
+    "redo": { "use": "maskedit.history", "inputs": ["history"], "with": { "direction": 1 }, "outputs": ["red", "green", "blue", "white", "black", "history"] },
+    "keep": { "use": "maskedit.keep", "inputs": { "value": { "payload": "value" } }, "outputs": ["rgb", "bw", "merged"] },
+    "showBackground": { "use": "maskedit.reveal", "inputs": ["shown"], "with": { "layer": "background" }, "outputs": ["shown"] },
+    "toggle": { "use": "maskedit.toggle", "inputs": { "shown": "shown", "layer": "layerName" }, "outputs": ["shown"] },
+    "setView": { "use": "maskedit.view", "inputs": { "value": { "payload": "value" } }, "outputs": ["view"] },
+    "reset": {
+      "use": "maskedit.reset",
+      "inputs": { "layer": "layerName", "shown": "shown", "history": "history", "red": "red", "green": "green", "blue": "blue", "white": "white", "black": "black" },
+      "outputs": ["shown", "size", "history", "red", "green", "blue", "white", "black"]
+    },
+    "fit": { "use": "maskedit.view", "with": { "value": { "zoom": 1, "x": 0, "y": 0 } }, "outputs": ["view"] }
+  },
+  "layout": [
+    {
+      "control": "card",
+      "key": "picture",
+      "options": { "label": "maskedit.control.canvas", "port": { "bind": "merged" } },
+      "slots": {
+        "body": [
+          {
+            "control": "maskedit.canvas",
+            "key": "surface",
+            "options": {
+              "image": { "bind": "image" },
+              "red": { "bind": "red" },
+              "green": { "bind": "green" },
+              "blue": { "bind": "blue" },
+              "white": { "bind": "white" },
+              "black": { "bind": "black" },
+              "rgb": { "bind": "rgb" },
+              "bw": { "bind": "bw" },
+              "merged": { "bind": "merged" },
+              "background": { "bind": "background" },
+              "layer": { "bind": "layer" },
+              "tool": { "bind": "tool" },
+              "size": { "bind": "size" },
+              "shown": { "bind": "shown" },
+              "viewport": { "bind": "view" },
+              "stroke": "stroke",
+              "keep": "keep",
+              "setView": "setView",
+              "undo": "undo",
+              "redo": "redo"
+            }
+          }
+        ],
+        "bars": [
+          [
+            {
+              "control": "toolbuttons",
+              "key": "shown",
+              "options": { "buttons": [{ "key": "shown", "verb": "show", "title": "maskedit.action.showLayer", "action": "toggle", "active": { "bind": "shownNow" } }] }
+            },
+            { "control": "loadedselect", "key": "layer", "options": { "value": { "bind": "layer" }, "choices": { "bind": "layerChoices" } } },
+            { "control": "spacer", "key": "gap" },
+            { "control": "imageinput", "key": "input-picture", "options": { "value": { "bind": "image" }, "line": true }, "visible": { "bind": "onImage" } },
+            { "control": "loadedselect", "key": "background", "options": { "value": { "bind": "background" }, "choices": { "bind": "backgroundChoices" }, "picked": "showBackground" }, "visible": { "bind": "onBackground" } },
+            { "control": "segments", "key": "tool", "options": { "value": { "bind": "tool" }, "labels": "none" }, "visible": { "bind": "hasTools" } },
+            { "control": "slider", "key": "size-slider", "options": { "value": { "bind": "size" } }, "visible": { "bind": "sizeShown" } },
+            { "control": "slider", "key": "zoom-slider", "options": { "value": { "bind": "zoom" }, "range": [0.1, 8], "step": 0.05 }, "visible": { "bind": "zoomShown" } },
+            {
+              "control": "toolbuttons",
+              "key": "fit",
+              "options": { "buttons": [{ "key": "fit", "verb": "fit", "title": "maskedit.action.fit", "action": "fit" }] },
+              "visible": { "bind": "zoomShown" }
+            },
+            {
+              "control": "toolbuttons",
+              "key": "reset",
+              "options": { "buttons": [{ "key": "reset", "verb": "reset", "title": "maskedit.action.reset", "action": "reset" }] },
+              "visible": { "bind": "resetShown" }
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}

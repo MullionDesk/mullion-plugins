@@ -1,0 +1,10 @@
+{
+  "id": "comfyrun.models.guide",
+  "label": "models.item.manager",
+  "type": "string",
+  "permissions": [
+    "comfy:models"
+  ],
+  "script": "comfyrun.models.guide",
+  "refreshMs": 0
+}

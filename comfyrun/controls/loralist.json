@@ -1,0 +1,9 @@
+{
+  "id": "comfyrun.loralist",
+  "writes": true,
+  "label": "comfyrun.control.loralist",
+  "extends": "nodes",
+  "script": true,
+  "drawnBy": "host",
+  "why": "an engine's LoRAs: a card for each (its name, chosen from the ones ComfyUI lists, and its strength), an add button, and a button back to the engine's own list"
+}

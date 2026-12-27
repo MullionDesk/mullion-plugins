@@ -1,0 +1,11 @@
+{
+  "id": "tagdict:read",
+  "functions": {
+    "status": { "params": {}, "result": { "type": "data" } },
+    "data": { "params": {}, "result": { "type": "data" } },
+    "vectors": { "params": {}, "result": { "type": "data" } },
+    "buildVectors": { "params": { "model": { "type": "string" } }, "result": { "type": "data" } },
+    "vectorData": { "params": { "model": { "type": "string" } }, "result": { "type": "data" } },
+    "embed": { "params": { "model": { "type": "string" }, "texts": { "type": "list", "each": { "type": "string" } } }, "result": { "type": "data" } }
+  }
+}

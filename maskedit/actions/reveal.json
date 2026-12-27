@@ -1,0 +1,17 @@
+{
+  "id": "maskedit.reveal",
+  "concurrency": "queue",
+  "params": {
+    "shown": {
+      "type": "data"
+    },
+    "layer": {
+      "type": "string"
+    }
+  },
+  "results": {
+    "shown": {
+      "type": "data"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "maskedit.view",
+  "concurrency": "queue",
+  "params": {
+    "value": { "type": "data" }
+  },
+  "results": {
+    "view": { "type": "data" }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "prompt.slots",
+  "label": "prompt.item.slots",
+  "icon": "list-columns-reverse",
+  "permissions": [
+    "store:read"
+  ],
+  "properties": {
+    "slots": {
+      "type": "list",
+      "each": {
+        "type": "prompt.slot"
+      }
+    }
+  },
+  "layout": [
+    {
+      "control": "listof",
+      "key": "list",
+      "options": {
+        "value": {
+          "bind": "slots"
+        },
+        "itemId": {
+          "item": "id"
+        },
+        "load": true
+      }
+    }
+  ]
+}

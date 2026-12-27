@@ -1,0 +1,35 @@
+{
+  "id": "prompt.tag",
+  "label": "prompt.vtype.tag",
+  "icon": "tag",
+  "port": "tag",
+  "fields": {
+    "text": {
+      "type": "string"
+    }
+  },
+  "sample": {
+    "default": {
+      "text": "blue eyes"
+    }
+  },
+  "defaultControl": "entrytext",
+  "list": {
+    "defaultControl": "badgecard",
+    "preview": {
+      "control": "badgecard"
+    }
+  },
+  "preset": {
+    "list": {
+      "label": "prompt.vtype.tags",
+      "icon": "tags"
+    }
+  },
+  "format": {
+    "field": "text"
+  },
+  "methods": {
+    "text": "text"
+  }
+}

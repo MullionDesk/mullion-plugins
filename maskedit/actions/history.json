@@ -1,0 +1,32 @@
+{
+  "id": "maskedit.history",
+  "concurrency": "queue",
+  "params": {
+    "history": {
+      "type": "data"
+    },
+    "direction": {
+      "type": "number"
+    }
+  },
+  "results": {
+    "red": {
+      "type": "image"
+    },
+    "green": {
+      "type": "image"
+    },
+    "blue": {
+      "type": "image"
+    },
+    "white": {
+      "type": "image"
+    },
+    "black": {
+      "type": "image"
+    },
+    "history": {
+      "type": "data"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "propgroup.setVariable",
+  "concurrency": "queue",
+  "permissions": [],
+  "params": {
+    "shown": {
+      "type": "propgroup"
+    },
+    "path": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string"
+    }
+  },
+  "results": {
+    "shown": {
+      "type": "propgroup"
+    }
+  }
+}

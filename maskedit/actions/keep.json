@@ -1,0 +1,20 @@
+{
+  "id": "maskedit.keep",
+  "concurrency": "queue",
+  "params": {
+    "value": {
+      "type": "data"
+    }
+  },
+  "results": {
+    "rgb": {
+      "type": "image"
+    },
+    "bw": {
+      "type": "image"
+    },
+    "merged": {
+      "type": "image"
+    }
+  }
+}

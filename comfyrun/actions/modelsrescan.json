@@ -1,0 +1,7 @@
+{
+  "id": "comfyrun.models.rescan",
+  "permissions": ["comfy:models"],
+  "params": {},
+  "results": {},
+  "concurrency": "ignore"
+}

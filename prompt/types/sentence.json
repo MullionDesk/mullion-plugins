@@ -1,0 +1,52 @@
+{
+  "id": "prompt.sentence",
+  "label": "prompt.vtype.sentence",
+  "icon": "chat-quote",
+  "fields": {
+    "name": {
+      "type": "string",
+      "label": "prompt.field.name"
+    },
+    "text": {
+      "type": "string",
+      "label": "prompt.field.sentence"
+    }
+  },
+  "format": {
+    "use": "firstOf",
+    "parts": [
+      {
+        "field": "name"
+      },
+      {
+        "field": "text",
+        "empty": "prompt.value.empty"
+      }
+    ]
+  },
+  "methods": {
+    "name": "name",
+    "text": "text"
+  },
+  "sample": {
+    "default": {
+      "name": "slow push-in",
+      "text": "The camera slowly pushes in toward her face."
+    }
+  },
+  "presetName": "name",
+  "presetEditor": [
+    {
+      "field": "name"
+    },
+    {
+      "field": "text",
+      "wide": true
+    }
+  ],
+  "defaultControl": "membertext",
+  "defaults": {
+    "placeholder": "prompt.placeholder.sentence",
+    "lines": 3
+  }
+}

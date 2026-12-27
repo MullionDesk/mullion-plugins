@@ -1,0 +1,37 @@
+{
+  "id": "scratch",
+  "name": "Scratch Board",
+  "version": "3.0.0",
+  "description": "Anything with a grip put down as named values; the property copied (a grip's own Copy) first, read only, named Clipboard.",
+  "api": "1.0",
+  "translations": "i18n.json",
+  "actions": [
+    "put.json",
+    "letgo.json"
+  ],
+  "items": [
+    "board.json"
+  ],
+  "apps": [
+    "board.json"
+  ],
+  "scripts": [
+    "scripts.js"
+  ],
+  "permissions": [
+    "store:write"
+  ],
+  "provides": {
+    "itemTypes": [
+      "scratch.board"
+    ],
+    "valueTypes": [],
+    "permissions": [],
+    "actions": [
+      "scratch.put",
+      "scratch.letGo"
+    ]
+  },
+  "requires": [],
+  "license": "MIT"
+}

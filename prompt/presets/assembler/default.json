@@ -1,0 +1,12 @@
+{
+  "type": "itempreset",
+  "name": "Default",
+  "value": {
+    "item": "prompt.assembler",
+    "values": {
+      "separator": ", ",
+      "tagJoin": "space",
+      "omitOne": true
+    }
+  }
+}

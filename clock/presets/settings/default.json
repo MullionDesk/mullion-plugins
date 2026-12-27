@@ -1,0 +1,12 @@
+{
+  "type": "itempreset",
+  "name": "Default",
+  "value": {
+    "item": "clock.settings",
+    "values": {
+      "mode": "digital",
+      "hours": "h24",
+      "seconds": true
+    }
+  }
+}

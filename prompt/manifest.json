@@ -1,0 +1,85 @@
+{
+  "id": "prompt",
+  "name": "Prompt Editor",
+  "version": "1.0.1",
+  "description": "Builds a prompt out of saved parts: a template of slots, each slot a shortlist with one of them chosen.",
+  "api": "1.0",
+  "items": [
+    "slots.json",
+    "generator.json",
+    "assembler.json"
+  ],
+  "apps": [
+    "generator.json",
+    "assembler.json"
+  ],
+  "types": [
+    "tag.json",
+    "sentence.json",
+    "slot.json",
+    "part.json"
+  ],
+  "controls": [],
+  "scripts": [
+    "scripts.js"
+  ],
+  "translations": "i18n.json",
+  "permissions": [
+    "store:read",
+    "window:write",
+    "ollama:run",
+    "store:write",
+    "services:read",
+    "services:write",
+    "tagdict:read",
+    "runs:history"
+  ],
+  "libraries": {
+    "tags": "tags.js"
+  },
+  "provides": {
+    "libraries": [
+      "prompt.tags"
+    ],
+    "itemTypes": [
+      "prompt.assembler",
+      "prompt.slots",
+      "prompt.generator"
+    ],
+    "valueTypes": [
+      "prompt.part",
+      "prompt.slot",
+      "prompt.tag",
+      "prompt.sentence"
+    ],
+    "controls": [],
+    "permissions": [],
+    "skins": [],
+    "actions": [
+      "prompt.generate",
+      "prompt.restore",
+      "prompt.refreshmodels"
+    ],
+    "sources": [
+      "prompt.models"
+    ]
+  },
+  "uses": {
+    "libraries": [
+      "tagdict.names",
+      "tagdict.store"
+    ]
+  },
+  "requires": [
+    "tagdict"
+  ],
+  "actions": [
+    "generate.json",
+    "restore.json",
+    "refreshmodels.json"
+  ],
+  "sources": [
+    "models.json"
+  ],
+  "license": "MIT"
+}

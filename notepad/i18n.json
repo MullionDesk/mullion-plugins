@@ -1,0 +1,30 @@
+{
+  "en": {
+    "notepad.plugin.name": "Notepad",
+    "notepad.plugin.description": "Writes notes, with find and replace.",
+    "notepad.item.editor": "Notepad",
+    "notepad.prop.text": "Document",
+    "notepad.prop.wrap": "Wrap lines",
+    "notepad.prop.mono": "Monospace",
+    "notepad.prop.zoom": "Text size",
+    "notepad.prop.tab": "Insert tabs with the Tab key",
+    "notepad.prop.spellcheck": "Spell check",
+    "notepad.prop.stats": "Status bar",
+    "notepad.prop.numbers": "Line numbers",
+    "notepad.prop.text.placeholder": "Write here"
+  },
+  "ja": {
+    "notepad.plugin.name": "メモ帳",
+    "notepad.plugin.description": "文章を書きとめます。検索と置換もできます。",
+    "notepad.item.editor": "メモ帳",
+    "notepad.prop.text": "本文",
+    "notepad.prop.wrap": "折り返し",
+    "notepad.prop.mono": "等幅フォント",
+    "notepad.prop.zoom": "文字サイズ",
+    "notepad.prop.tab": "Tab キーでタブを入力",
+    "notepad.prop.spellcheck": "スペルチェック",
+    "notepad.prop.stats": "ステータスバー",
+    "notepad.prop.numbers": "行番号",
+    "notepad.prop.text.placeholder": "ここに書く"
+  }
+}

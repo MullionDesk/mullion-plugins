@@ -1,0 +1,113 @@
+{
+  "id": "prompt.assembler",
+  "label": "prompt.item.assembler",
+  "icon": "stars",
+  "standalone": true,
+  "permissions": [
+    "window:write",
+    "store:read"
+  ],
+  "defaultPreset": "assembler/default.json",
+  "properties": {
+    "slots": {
+      "type": "list",
+      "each": {
+        "type": "prompt.slot"
+      }
+    },
+    "separator": {
+      "type": "string"
+    },
+    "tagJoin": {
+      "type": "enum",
+      "options": [
+        {
+          "value": "space",
+          "label": "prompt.opt.tagJoin.space"
+        },
+        {
+          "value": "underscore",
+          "label": "prompt.opt.tagJoin.underscore"
+        }
+      ]
+    },
+    "omitOne": {
+      "type": "boolean"
+    },
+    "keepZero": {
+      "type": "boolean"
+    }
+  },
+  "derived": {
+    "output": {
+      "type": "string",
+      "from": {
+        "script": "assembled"
+      }
+    }
+  },
+  "layout": [
+    {
+      "control": "section",
+      "key": "result",
+      "options": {
+        "label": "prompt.section.result"
+      },
+      "layout": [
+        {
+          "control": "texteditor",
+          "key": "output",
+          "options": {
+            "value": {
+              "bind": "output"
+            },
+            "placeholder": "prompt.value.noResult"
+          }
+        }
+      ]
+    },
+    {
+      "control": "section",
+      "key": "slots",
+      "options": {
+        "label": "prompt.section.slots"
+      },
+      "layout": [
+        {
+          "control": "listof",
+          "key": "list",
+          "options": {
+            "value": {
+              "bind": "slots"
+            },
+            "itemId": {
+              "item": "id"
+            },
+            "load": true
+          }
+        }
+      ]
+    },
+    {
+      "control": "section",
+      "key": "own",
+      "options": {
+        "label": "prompt.section.settings"
+      },
+      "layout": [
+        {
+          "control": "props",
+          "key": "fields",
+          "options": {
+            "entries": [
+              "separator",
+              "tagJoin",
+              "omitOne",
+              "keepZero"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

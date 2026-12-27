@@ -1,0 +1,8 @@
+{
+  "id": "comfyrun.loras",
+  "base": "data",
+  "label": "comfyrun.vtype.loras",
+  "icon": "layers",
+  "default": [],
+  "defaultControl": "comfyrun.loralist"
+}

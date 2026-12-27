@@ -1,0 +1,258 @@
+{
+  "id": "tagdict.viewer",
+  "label": "tagdict.item.viewer",
+  "icon": "book",
+  "standalone": true,
+  "permissions": [
+    "tagdict:read",
+    "launcher:open"
+  ],
+  "presets": false,
+  "properties": {
+    "picked": {
+      "type": "string"
+    },
+    "dictionary": {
+      "type": "string"
+    },
+    "dictionaries": {
+      "type": "data",
+      "label": "tagdict.prop.dictionary",
+      "source": "tagdict.dictionaries",
+      "readonly": true
+    },
+    "hasManager": {
+      "type": "boolean",
+      "label": "mu.profile.manager",
+      "source": "core.profile.hasManager",
+      "readonly": true
+    }
+  },
+  "derived": {
+    "canChoose": {
+      "label": "tagdict.item.viewer",
+      "type": "boolean",
+      "from": {
+        "script": "canChoose"
+      }
+    },
+    "standing": {
+      "label": "tagdict.item.viewer",
+      "type": "string",
+      "from": {
+        "script": "standing"
+      }
+    },
+    "ready": {
+      "label": "tagdict.item.viewer",
+      "type": "boolean",
+      "from": {
+        "script": "ready"
+      }
+    },
+    "guide": {
+      "label": "tagdict.item.viewer",
+      "type": "string",
+      "from": {
+        "script": "guide"
+      }
+    },
+    "definition": {
+      "type": "multitext",
+      "from": {
+        "script": "definition"
+      }
+    },
+    "results": {
+      "label": "tagdict.section.results",
+      "type": "list",
+      "each": {
+        "type": "tagdict.tag"
+      },
+      "view": {
+        "list": "tags",
+        "size": 100
+      },
+      "from": {
+        "script": "results"
+      }
+    },
+    "hasPicked": {
+      "label": "tagdict.prop.picked",
+      "type": "boolean",
+      "from": {
+        "script": "hasPicked"
+      }
+    },
+    "pickedName": {
+      "label": "tagdict.prop.picked",
+      "type": "string",
+      "from": {
+        "script": "pickedName"
+      }
+    }
+  },
+  "layout": [
+    {
+      "control": "loadedselect",
+      "key": "dictionary",
+      "row": true,
+      "visible": {
+        "bind": "canChoose"
+      },
+      "options": {
+        "value": {
+          "bind": "dictionary"
+        },
+        "choices": {
+          "bind": "dictionaries"
+        }
+      }
+    },
+    {
+      "switch": {
+        "bind": "standing"
+      },
+      "cases": {
+        "ready": [],
+        "absent": [
+          {
+            "control": "prose",
+            "key": "guide",
+            "options": {
+              "text": {
+                "bind": "guide"
+              }
+            }
+          },
+          {
+            "control": "rowbutton",
+            "key": "get",
+            "visible": {
+              "bind": "hasManager"
+            },
+            "options": {
+              "label": "tagdict.prop.get",
+              "button": {
+                "key": "get",
+                "verb": "openManager",
+                "title": "tagdict.action.getTitle",
+                "action": "manager"
+              }
+            }
+          }
+        ],
+        "error": [
+          {
+            "control": "prose",
+            "key": "guide",
+            "options": {
+              "text": {
+                "bind": "guide"
+              }
+            }
+          }
+        ],
+        "default": [
+          {
+            "control": "prose",
+            "key": "loading",
+            "options": {
+              "text": "tagdict.guide.loading"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "control": "list",
+      "key": "tags",
+      "visible": {
+        "bind": "ready"
+      },
+      "options": {
+        "label": "tagdict.section.results",
+        "count": true,
+        "of": {
+          "bind": "results"
+        },
+        "search": true,
+        "display": true,
+        "filters": [
+          {
+            "field": "kind",
+            "label": "tagdict.prop.kind",
+            "icon": "tag"
+          },
+          {
+            "field": "group",
+            "label": "tagdict.prop.group",
+            "icon": "collection"
+          }
+        ]
+      },
+      "slots": {
+        "bars": [
+          [
+            {
+              "control": "card",
+              "key": "picked",
+              "visible": {
+                "bind": "hasPicked"
+              },
+              "options": {
+                "side": true,
+                "port": {
+                  "bind": "picked"
+                },
+                "discard": "unpick"
+              },
+              "layout": [
+                {
+                  "control": "textbox",
+                  "key": "tag",
+                  "options": {
+                    "value": {
+                      "bind": "pickedName"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      "layout": [
+        {
+          "control": "picker",
+          "key": "list",
+          "options": {
+            "entries": {
+              "bind": "results"
+            },
+            "selected": {
+              "bind": "picked"
+            },
+            "value": {
+              "bind": "picked"
+            },
+            "bare": true,
+            "toggle": true
+          }
+        }
+      ]
+    }
+  ],
+  "actions": {
+    "unpick": {
+      "use": "set",
+      "with": {
+        "picked": ""
+      }
+    },
+    "manager": {
+      "use": "core.profile.manager"
+    }
+  },
+  "defaultPreset": "default.json"
+}

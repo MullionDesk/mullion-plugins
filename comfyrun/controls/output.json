@@ -1,0 +1,20 @@
+{
+  "id": "comfyrun.output",
+  "writes": true,
+  "label": "comfyrun.control.output",
+  "extends": "nodes",
+  "standalone": true,
+  "script": true,
+  "drawnBy": "host",
+  "inBody": true,
+  "surface": true,
+  "why": "what a run app made and its run button: a stage or a text card by what the template's tool reads back; its surface is what a chain presses, sets and reads of the app",
+  "params": {
+    "results": { "type": "data", "bind": "readwrite" },
+    "views": { "type": "data", "bind": "readwrite", "state": true, "default": [] },
+    "run": { "type": "string" },
+    "clear": { "type": "data" },
+    "port": { "type": "data", "bind": "read" },
+    "overlay": { "type": "string" }
+  }
+}

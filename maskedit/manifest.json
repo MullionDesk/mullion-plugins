@@ -1,0 +1,54 @@
+{
+  "id": "maskedit",
+  "name": "Mask Editor",
+  "version": "1.0.0",
+  "description": "A small painting item: the picture to work on (taken in, always drawn, never painted) and two layers of its own, an RGB layer (painted in colour) and a BW layer (the mask: white is where something is to be done). A dropdown picks the layer drawn on (brush, eraser, a size; or the hand, which moves the sheet and whose slider is the zoom), a switch each shows or hides a layer. The ports are the item's own pictures (the input picture, the RGB layer, the mask) and the picture of what is shown now, hidden layers left out.",
+  "api": "1.0",
+  "translations": "i18n.json",
+  "controls": [
+    "canvas.json"
+  ],
+  "actions": [
+    "stroke.json",
+    "history.json",
+    "keep.json",
+    "reset.json",
+    "reveal.json",
+    "toggle.json",
+    "view.json"
+  ],
+  "items": [
+    "editor.json"
+  ],
+  "apps": [
+    "editor.json"
+  ],
+  "scripts": [
+    "scripts.js"
+  ],
+  "permissions": [
+    "store:read",
+    "store:write",
+    "fs:media"
+  ],
+  "provides": {
+    "itemTypes": [
+      "maskedit.editor"
+    ],
+    "valueTypes": [],
+    "controls": [
+      "maskedit.canvas"
+    ],
+    "permissions": [],
+    "actions": [
+      "maskedit.stroke",
+      "maskedit.history",
+      "maskedit.keep",
+      "maskedit.reset",
+      "maskedit.reveal",
+      "maskedit.toggle",
+      "maskedit.view"
+    ]
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,45 @@
+{
+  "id": "clock.settings",
+  "label": "clock.item.settings",
+  "icon": "sliders",
+  "permissions": [],
+  "defaultPreset": "settings/default.json",
+  "properties": {
+    "mode": {
+      "type": "enum",
+      "options": [
+        {
+          "value": "digital",
+          "label": "clock.opt.digital"
+        },
+        {
+          "value": "analog",
+          "label": "clock.opt.analog"
+        }
+      ],
+      "group": "clock.section.settings"
+    },
+    "hours": {
+      "type": "enum",
+      "options": [
+        {
+          "value": "h24",
+          "label": "clock.opt.h24"
+        },
+        {
+          "value": "h12",
+          "label": "clock.opt.h12"
+        }
+      ],
+      "group": "clock.section.settings"
+    },
+    "seconds": {
+      "type": "boolean",
+      "group": "clock.section.settings"
+    },
+    "caption": {
+      "type": "string",
+      "group": "clock.section.settings"
+    }
+  }
+}

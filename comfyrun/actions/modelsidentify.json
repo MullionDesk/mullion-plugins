@@ -1,0 +1,9 @@
+{
+  "id": "comfyrun.models.identify",
+  "permissions": ["comfy:models"],
+  "params": { "id": { "type": "string" } },
+  "results": {},
+  "concurrency": "ignore",
+  "cancellable": true,
+  "requires": { "id": "nonEmpty" }
+}

@@ -1,0 +1,112 @@
+{
+  "id": "prompt.slot",
+  "label": "prompt.vtype.slot",
+  "icon": "chat-left-text",
+  "port": "prompt",
+  "modes": {
+    "by": "kind"
+  },
+  "fields": {
+    "kind": {
+      "type": "string",
+      "enum": [
+        "tags",
+        "text"
+      ],
+      "default": "tags"
+    },
+    "tags": {
+      "type": "list",
+      "each": {
+        "type": "prompt.tag"
+      },
+      "modes": [
+        "tags"
+      ],
+      "label": "prompt.kind.taglist",
+      "icon": "tags",
+      "control": "badgecard",
+      "load": true
+    },
+    "text": {
+      "type": "string",
+      "modes": [
+        "text"
+      ],
+      "label": "prompt.kind.text",
+      "icon": "text-paragraph",
+      "control": "texteditor"
+    },
+    "weight": {
+      "type": "number",
+      "default": 1,
+      "min": 0,
+      "max": 10,
+      "step": 0.1,
+      "control": "vector",
+      "axes": [
+        "W"
+      ],
+      "label": "prompt.field.weight",
+      "hint": "prompt.hint.weight"
+    }
+  },
+  "format": {
+    "use": "join",
+    "with": "",
+    "parts": [
+      {
+        "field": "tags",
+        "joined": ", ",
+        "empty": "prompt.value.empty"
+      },
+      {
+        "field": "text",
+        "empty": "prompt.value.empty"
+      },
+      {
+        "field": "weight",
+        "before": " × ",
+        "unless": "1"
+      }
+    ]
+  },
+  "portKeep": [
+    {
+      "field": "weight",
+      "when": "converted"
+    }
+  ],
+  "sample": {
+    "default": {
+      "kind": "tags",
+      "tags": [
+        {
+          "id": "t0",
+          "value": {
+            "text": "blue eyes"
+          }
+        }
+      ],
+      "text": "",
+      "weight": 1
+    }
+  },
+  "defaultControl": "modecard",
+  "list": {
+    "defaultControl": "listof",
+    "preview": {
+      "control": "listof"
+    },
+    "addLabel": "prompt.action.addPrompt"
+  },
+  "preset": {
+    "list": {
+      "label": "prompt.vtype.template",
+      "icon": "list-columns-reverse"
+    }
+  },
+  "preview": {
+    "control": "modecard"
+  }
+}

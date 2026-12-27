@@ -1,0 +1,146 @@
+// Image Edit -- change a picture by saying what to change, with five engines: Qwen-Image 2.1, Qwen-Image-Edit (Qwen-Rapid-AIO),
+// Anima inpainting (Anima LLLite), and background removal by two nodes. The item declares every setting of an engine as a property,
+// active in the engines that have it; the engine's builder (scripts.js) says which node input each goes to. Which pictures take
+// part is the engine's too (a list, or a picture and a mask). The run is the comfyrun library's (lib:comfyrun.run), and the screen
+// is comfyrun's controls.
+{
+  "id": "imageedit.editor",
+  "label": "imageedit.item.editor",
+  "icon": "pencil-square",
+  "standalone": true,
+  "permissions": ["comfy:run", "fs:media", "ollama:run", "store:read", "store:write", "window:write", "services:read", "services:write", "layout:place", "items:read", "app:read", "runs:history"],
+  "modes": { "by": "engine" },
+  "defaultPreset": "default.json",
+  "properties": {
+    "engine": {"label": "comfyrun.prop.engine", "type": "enum", "control": "select", "options": [{"value": "qwen21", "label": "imageedit.engine.qwen21"}, {"value": "edit", "label": "imageedit.engine.edit"}, {"value": "anima", "label": "imageedit.engine.anima"}, {"value": "rmbg", "label": "imageedit.engine.rmbg"}, {"value": "rmbg2", "label": "imageedit.engine.rmbg2"}], "actions": {"run": "engine"}},
+    "parts": {"label": "comfyrun.prop.parts", "type": "list", "each": {"type": "prompt.slot"}, "actions": {"run": "parts"}},
+    "negativeParts": {"label": "comfyrun.prop.negativeParts", "type": "list", "each": {"type": "prompt.slot"}, "actions": {"run": "negativeParts"}},
+    "promptText": {"label": "comfyrun.prop.promptText", "type": "string", "control": "texteditor", "placeholder": "comfyrun.placeholder.promptText", "actions": {"run": "promptText"}},
+    "negativeText": {"label": "comfyrun.prop.negativeText", "type": "string", "control": "texteditor", "placeholder": "comfyrun.placeholder.negativeText", "actions": {"run": "negativeText"}},
+    // Qwen-Image 2.1 and Qwen-Image-Edit: every picture in one list -- the first is the one edited, the rest are referred to by number.
+    "pictures": {"type": "list", "each": {"type": "picture", "maxBytes": 4194304}, "modes": ["qwen21", "edit"], "actions": {"run": "pictures"}},
+    // The picture Anima redraws and background removal cuts out, and Anima's mask (white is redrawn): each a property of its own.
+    "image": {"label": "comfyrun.prop.image", "type": "image", "control": "imagebox", "maxBytes": 4194304, "modes": ["anima", "rmbg", "rmbg2"], "actions": {"run": "image"}},
+    "imageName": {"label": "comfyrun.prop.imageName", "type": "string", "modes": ["anima", "rmbg", "rmbg2"], "actions": {"run": "imageName"}},
+    "image17": {"label": "comfyrun.prop.image17", "type": "image", "control": "imagebox", "maxBytes": 4194304, "modes": ["anima"], "actions": {"run": "image17"}},
+    "image17Name": {"label": "comfyrun.prop.image17Name", "type": "string", "modes": ["anima"], "actions": {"run": "image17Name"}},
+    "seed": {"label": "comfyrun.prop.seed", "type": "number", "min": 0, "step": 1, "actions": {"run": "seed"}},
+    "randomSeed": {"label": "comfyrun.prop.randomSeed", "type": "boolean", "actions": {"run": "randomSeed"}},
+    "views": {"label": "comfyrun.prop.views", "type": "data"},
+    "settings": {"label": "comfyrun.prop.settings", "type": "data", "actions": {"run": "settings"}},
+    "results": {"label": "comfyrun.prop.results", "type": "data"},
+    "showDetails": {"label": "comfyrun.prop.showDetails", "type": "boolean"},
+    // The LoRAs of an engine: [{ id, name, strength }]. The engine's builder chains them after its model loader. None to begin with.
+    "qwen21Loras": {"label": "imageedit.set.loras", "hint": "imageedit.set.loras.hint", "type": "comfyrun.loras", "modes": ["qwen21"], "actions": {"run": "qwen21Loras"}},
+    "editLoras": {"label": "imageedit.set.loras", "hint": "imageedit.set.loras.hint", "type": "comfyrun.loras", "modes": ["edit"], "actions": {"run": "editLoras"}},
+    "animaLoras": {"label": "imageedit.set.loras", "hint": "imageedit.set.loras.hint", "type": "comfyrun.loras", "modes": ["anima"], "actions": {"run": "animaLoras"}},
+    // Qwen-Image 2.1 and Qwen-Image-Edit: their settings, active only in their engine.
+    "qwen21Model": {"type": "string", "modes": ["qwen21"], "actions": {"run": "qwen21Model"}},
+    "qwen21Clip": {"type": "string", "modes": ["qwen21"], "actions": {"run": "qwen21Clip"}},
+    "qwen21Vae": {"type": "string", "modes": ["qwen21"], "actions": {"run": "qwen21Vae"}},
+    "qwen21Cache": {"type": "string", "modes": ["qwen21"], "actions": {"run": "qwen21Cache"}},
+    "qwen21Resolution": {"type": "number", "step": 1, "min": 0, "max": 4096, "modes": ["qwen21"], "actions": {"run": "qwen21Resolution"}},
+    "qwen21Steps": {"type": "number", "step": 1, "modes": ["qwen21"], "actions": {"run": "qwen21Steps"}},
+    "qwen21Sigmas": {"type": "string", "modes": ["qwen21"], "actions": {"run": "qwen21Sigmas"}},
+    "qwen21Cfg": {"type": "number", "modes": ["qwen21"], "actions": {"run": "qwen21Cfg"}},
+    "qwen21Sampler": {"type": "string", "modes": ["qwen21"], "actions": {"run": "qwen21Sampler"}},
+    "qwen21Scheduler": {"type": "string", "modes": ["qwen21"], "actions": {"run": "qwen21Scheduler"}},
+    "editCheckpoint": {"type": "string", "modes": ["edit"], "actions": {"run": "editCheckpoint"}},
+    "editMegapixels": {"type": "number", "modes": ["edit"], "actions": {"run": "editMegapixels"}},
+    "editSteps": {"type": "number", "step": 1, "modes": ["edit"], "actions": {"run": "editSteps"}},
+    "editCfg": {"type": "number", "modes": ["edit"], "actions": {"run": "editCfg"}},
+    "editSampler": {"type": "string", "modes": ["edit"], "actions": {"run": "editSampler"}},
+    "editScheduler": {"type": "string", "modes": ["edit"], "actions": {"run": "editScheduler"}},
+    "editDenoise": {"type": "number", "control": "slider", "min": 0, "max": 1, "step": 0.01, "modes": ["edit"], "actions": {"run": "editDenoise"}},
+    // Anima: its settings, active only in that engine.
+    "animaModel": {"type": "string", "modes": ["anima"], "actions": {"run": "animaModel"}},
+    "animaPatch": {"type": "string", "modes": ["anima"], "actions": {"run": "animaPatch"}},
+    "animaClip": {"type": "string", "modes": ["anima"], "actions": {"run": "animaClip"}},
+    "animaVae": {"type": "string", "modes": ["anima"], "actions": {"run": "animaVae"}},
+    "animaPatchStrength": {"type": "number", "control": "slider", "min": 0, "max": 2, "step": 0.05, "modes": ["anima"], "actions": {"run": "animaPatchStrength"}},
+    "animaPatchStart": {"type": "number", "modes": ["anima"], "actions": {"run": "animaPatchStart"}},
+    "animaPatchEnd": {"type": "number", "modes": ["anima"], "actions": {"run": "animaPatchEnd"}},
+    "animaMegapixels": {"type": "number", "modes": ["anima"], "actions": {"run": "animaMegapixels"}},
+    "animaSteps": {"type": "number", "step": 1, "modes": ["anima"], "actions": {"run": "animaSteps"}},
+    "animaCfg": {"type": "number", "modes": ["anima"], "actions": {"run": "animaCfg"}},
+    "animaSampler": {"type": "string", "modes": ["anima"], "actions": {"run": "animaSampler"}},
+    "animaScheduler": {"type": "string", "modes": ["anima"], "actions": {"run": "animaScheduler"}},
+    "animaDenoise": {"type": "number", "control": "slider", "min": 0, "max": 1, "step": 0.01, "modes": ["anima"], "actions": {"run": "animaDenoise"}},
+    // Background removal: the settings both nodes share, and the BiRefNet node's model.
+    "rmbgModel": {"label": "imageedit.set.rmbgModel", "type": "string", "modes": ["rmbg"], "actions": {"run": "rmbgModel"}},
+    "rmbgSensitivity": {"type": "number", "control": "slider", "min": 0, "max": 1, "step": 0.01, "modes": ["rmbg", "rmbg2"], "actions": {"run": "rmbgSensitivity"}},
+    "rmbgOffset": {"type": "number", "min": -20, "max": 20, "step": 1, "modes": ["rmbg", "rmbg2"], "actions": {"run": "rmbgOffset"}},
+    "rmbgBlur": {"type": "number", "min": 0, "max": 64, "step": 1, "modes": ["rmbg", "rmbg2"], "actions": {"run": "rmbgBlur"}},
+    "rmbgRefine": {"type": "boolean", "modes": ["rmbg", "rmbg2"], "actions": {"run": "rmbgRefine"}},
+    // The RMBG node's own: the model (RMBG-2.0, BEN2, InSPyReNet) and the size it looks at.
+    "rmbg2Model": {"label": "imageedit.set.rmbgModel", "type": "string", "modes": ["rmbg2"], "actions": {"run": "rmbg2Model"}},
+    "rmbg2Resolution": {"type": "number", "min": 256, "max": 2048, "step": 8, "modes": ["rmbg2"], "actions": {"run": "rmbg2Resolution"}}
+  },
+  "derived": {
+    "template": {"label": "comfyrun.prop.template", "type": "comfyrun.template", "from": {"script": "imageedit.template"}},
+    "promptLine": {"label": "comfyrun.prop.promptLine", "type": "string", "from": {"script": "imageedit.promptLine"}},
+    "negativeLine": {"label": "comfyrun.prop.negativeLine", "type": "string", "from": {"script": "imageedit.negativeLine"}},
+    "output": {"label": "comfyrun.prop.output", "type": "image", "control": "imagecard", "from": {"script": "imageedit.output"}},
+    "outputs": {"label": "comfyrun.prop.outputs", "type": "list", "each": {"type": "picture"}, "from": {"script": "imageedit.outputs"}}
+  },
+  "actions": {
+    "run": {
+      "use": "imageedit.run",
+      "outputs": {"seed": "seed", "results": "results"}
+    },
+    "clear": {"use": "set", "with": {"results": []}},
+    "restore": {"use": "imageedit.restore", "inputs": {"entry": {"payload": "value"}}}
+  },
+  "drop": {"kind": "comfyrun.run:imageedit.editor", "label": "comfyrun.port.restore", "action": "restore"},
+  // Background removal has no words: its two engines are left out of the prompts. The pictures are the engine's: the list (as many
+  // as the engine takes), the picture and the mask, or the picture alone.
+  "layout": [
+    {"control": "section", "key": "output", "options": {"label": ""}, "layout": [
+      {"control": "comfyrun.output", "key": "output", "options": {"results": {"bind": "results"}, "views": {"bind": "views"}, "run": "run", "clear": "clear"}}
+    ]},
+    {"control": "props", "key": "engine", "options": {"entries": ["engine"]}},
+    {"control": "comfyrun.problems", "key": "problems", "options": {"template": {"bind": "template"}, "settings": {"bind": "settings"}}},
+    {"switch": {"bind": "engine"}, "cases": {"rmbg": [], "rmbg2": [], "default": [
+      {"control": "section", "key": "parts-prompts", "options": {"label": "comfyrun.section.inputPrompt"}, "layout": [
+        {"control": "texteditor", "key": "text-prompts", "options": {"value": {"bind": "promptText"}}}
+      ]}
+    ]}},
+    {"switch": {"bind": "engine"}, "cases": {
+      "qwen21": [
+        {"control": "section", "key": "pictures", "options": {"label": "imageedit.prop.pictures", "hint": "imageedit.hint.pictures"}, "layout": [
+          {"control": "listof", "key": "pictures", "options": {"value": {"bind": "pictures"}, "itemId": {"item": "id"}, "max": 16}}
+        ]}
+      ],
+      "edit": [
+        {"control": "section", "key": "pictures", "options": {"label": "imageedit.prop.pictures", "hint": "imageedit.hint.pictures"}, "layout": [
+          {"control": "listof", "key": "pictures", "options": {"value": {"bind": "pictures"}, "itemId": {"item": "id"}, "max": 3}}
+        ]}
+      ],
+      "anima": [
+        {"control": "section", "key": "image", "options": {"label": "imageedit.section.source"}, "layout": [
+          {"control": "imageinput", "key": "image", "options": {"value": {"bind": "image"}, "name": {"bind": "imageName"}}}
+        ]},
+        {"control": "section", "key": "image17", "options": {"label": "imageedit.section.mask", "hint": "imageedit.section.mask.hint"}, "layout": [
+          {"control": "imageinput", "key": "image17", "options": {"value": {"bind": "image17"}, "name": {"bind": "image17Name"}}}
+        ]}
+      ],
+      "default": [
+        {"control": "section", "key": "image", "options": {"label": "comfyrun.block.source_image"}, "layout": [
+          {"control": "imageinput", "key": "image", "options": {"value": {"bind": "image"}, "name": {"bind": "imageName"}}}
+        ]}
+      ]
+    }},
+    {"control": "section", "key": "settings", "options": {"label": ""}, "layout": [
+      {"control": "props", "key": "details-toggle", "options": {"entries": ["showDetails"]}}
+    ]},
+    {"switch": {"bind": "engine"}, "cases": {"rmbg": [], "rmbg2": [], "default": [
+      {"control": "section", "key": "parts-negative_prompts", "options": {"label": "comfyrun.block.negative_prompts"}, "visible": {"bind": "showDetails"}, "layout": [
+        {"control": "texteditor", "key": "text-negative_prompts", "options": {"value": {"bind": "negativeText"}}}
+      ]}
+    ]}},
+    {"control": "comfyrun.settings", "key": "details", "visible": {"bind": "showDetails"}, "options": {
+      "template": {"bind": "template"}, "values": {"bind": "settings"}, "seed": {"bind": "seed"}, "randomSeed": {"bind": "randomSeed"},
+      "loras": {"qwen21": {"bind": "qwen21Loras"}, "edit": {"bind": "editLoras"}, "anima": {"bind": "animaLoras"}}
+    }}
+  ]
+}
